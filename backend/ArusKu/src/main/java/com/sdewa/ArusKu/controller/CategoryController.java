@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -43,9 +43,8 @@ public class CategoryController {
     @PostMapping
     public ResponseEntity<?> createCategory(
             @Valid @RequestBody CategoryRequest request,
-            Authentication authentication) {
+            @AuthenticationPrincipal User user) {
         try {
-            User user = (User) authentication.getPrincipal();
             CategoryResponse response = categoryService.createCategory(request, user);
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (RuntimeException e) {
@@ -56,9 +55,7 @@ public class CategoryController {
     @Operation(summary = "Get all categories", description = "Get all categories for authenticated user")
     @ApiResponse(responseCode = "200", description = "Categories retrieved successfully")
     @GetMapping
-    public ResponseEntity<List<CategoryResponse>> getAllCategories(Authentication authentication) {
-        User user = (User) authentication.getPrincipal();
-
+    public ResponseEntity<List<CategoryResponse>> getAllCategories(@AuthenticationPrincipal User user) {
         List<CategoryResponse> categories = categoryService.getUserCategories(user);
         return ResponseEntity.ok(categories);
     }
@@ -68,9 +65,7 @@ public class CategoryController {
     @GetMapping("/filter")
     public ResponseEntity<Page<CategoryResponse>> getCategoriesWithFilter(
             CategoryFilterDto filter,
-            Authentication authentication) {
-        User user = (User) authentication.getPrincipal();
-
+            @AuthenticationPrincipal User user) {
         Page<CategoryResponse> categories = categoryService.getCategoriesWithFilter(user, filter);
         return ResponseEntity.ok(categories);
     }
@@ -80,8 +75,7 @@ public class CategoryController {
     @GetMapping("/type/{type}")
     public ResponseEntity<List<CategoryResponse>> getCategoriesByType(
             @PathVariable TransactionType type,
-            Authentication authentication) {
-        User user = (User) authentication.getPrincipal();
+            @AuthenticationPrincipal User user) {
         List<CategoryResponse> categories = categoryService.getUserCategoriesByType(user, type);
         return ResponseEntity.ok(categories);
     }
@@ -96,9 +90,8 @@ public class CategoryController {
     @GetMapping("/{id}")
     public ResponseEntity<?> getCategoryById(
             @PathVariable Long id,
-            Authentication authentication) {
+            @AuthenticationPrincipal User user) {
         try {
-            User user = (User) authentication.getPrincipal();
             CategoryResponse response = categoryService.getCategoryById(id, user);
             return ResponseEntity.ok(response);
         } catch (RuntimeException e) {
@@ -118,9 +111,8 @@ public class CategoryController {
     public ResponseEntity<?> updateCategory(
             @PathVariable Long id,
             @Valid @RequestBody CategoryRequest request,
-            Authentication authentication) {
+            @AuthenticationPrincipal User user) {
         try {
-            User user = (User) authentication.getPrincipal();
             CategoryResponse response = categoryService.updateCategory(id, request, user);
             return ResponseEntity.ok(response);
         } catch (RuntimeException e) {
@@ -139,9 +131,8 @@ public class CategoryController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteCategory(
             @PathVariable Long id,
-            Authentication authentication) {
+            @AuthenticationPrincipal User user) {
         try {
-            User user = (User) authentication.getPrincipal();
             categoryService.deleteCategory(id, user);
             return ResponseEntity.ok(MessageResponse.of("Category deleted successfully"));
         } catch (RuntimeException e) {

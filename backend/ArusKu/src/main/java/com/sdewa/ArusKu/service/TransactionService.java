@@ -52,13 +52,7 @@ public class TransactionService {
         Transaction saved = transactionRepository.save(transaction);
         return mapToResponse(saved);
     }
-    
-    @Transactional(readOnly = true)
-    public Page<TransactionResponse> getUserTransactions(User user, Pageable pageable) {
-        return transactionRepository.findByUserId(user.getId(), pageable)
-                .map(this::mapToResponse);
-    }
-    
+
     @Transactional(readOnly = true)
     public TransactionResponse getTransactionById(Long id, User user) {
         Transaction transaction = transactionRepository.findByIdAndUserId(id, user.getId())

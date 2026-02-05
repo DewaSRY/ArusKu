@@ -5,10 +5,8 @@ import com.sdewa.ArusKu.dto.request.TransactionRequest;
 import com.sdewa.ArusKu.dto.response.MessageResponse;
 import com.sdewa.ArusKu.dto.response.TransactionResponse;
 import com.sdewa.ArusKu.entity.User;
-import com.sdewa.ArusKu.enums.TransactionType;
 import com.sdewa.ArusKu.service.TransactionService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -18,16 +16,10 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/api/transactions")
@@ -49,9 +41,8 @@ public class TransactionController {
     @PostMapping
     public ResponseEntity<?> createTransaction(
             @Valid @RequestBody TransactionRequest request,
-            Authentication authentication) {
+            @AuthenticationPrincipal User user) {
         try {
-            User user = (User) authentication.getPrincipal();
             TransactionResponse response = transactionService.createTransaction(request, user);
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (RuntimeException e) {
@@ -59,21 +50,14 @@ public class TransactionController {
         }
     }
     
-    @Operation(summary = "Get all transactions", description = "Get paginated list of all transactions for authenticated user")
+    @Operation(summary = "Get all transactions", description = "Get paginated list of all transactions for authenticated user with optional filters")
     @ApiResponse(responseCode = "200", description = "Transactions retrieved successfully")
     @GetMapping
     public ResponseEntity<Page<TransactionResponse>> getAllTransactions(
-            @Parameter(description = "Page number (0-indexed)") @RequestParam(defaultValue = "0") int page,
-            @Parameter(description = "Page size") @RequestParam(defaultValue = "10") int size,
-            @Parameter(description = "Sort field") @RequestParam(defaultValue = "transactionDate") String sortBy,
-            @Parameter(description = "Sort direction") @RequestParam(defaultValue = "DESC") String direction,
-            Authentication authentication) {
+            TransactionFilterDto filter,
+            @AuthenticationPrincipal User user) {
         
-        User user = (User) authentication.getPrincipal();
-        Sort sort = Sort.by(Sort.Direction.fromString(direction), sortBy);
-        Pageable pageable = PageRequest.of(page, size, sort);
-        
-        Page<TransactionResponse> transactions = transactionService.getUserTransactions(user, pageable);
+        Page<TransactionResponse> transactions = transactionService.getTransactionsByFilters(user, filter);
         return ResponseEntity.ok(transactions);
     }
     
@@ -87,9 +71,8 @@ public class TransactionController {
     @GetMapping("/{id}")
     public ResponseEntity<?> getTransactionById(
             @PathVariable Long id,
-            Authentication authentication) {
+            @AuthenticationPrincipal User user) {
         try {
-            User user = (User) authentication.getPrincipal();
             TransactionResponse response = transactionService.getTransactionById(id, user);
             return ResponseEntity.ok(response);
         } catch (RuntimeException e) {
@@ -104,9 +87,8 @@ public class TransactionController {
     @GetMapping("/filter")
     public ResponseEntity<Page<TransactionResponse>> getTransactionsByFilter(
             TransactionFilterDto filter,
-                    Authentication authentication) {
-        
-        User user = (User) authentication.getPrincipal();
+            @AuthenticationPrincipal User user) {
+
         Page<TransactionResponse> transactions = transactionService.getTransactionsByFilters(user, filter);
         return ResponseEntity.ok(transactions);
     }
@@ -122,9 +104,8 @@ public class TransactionController {
     public ResponseEntity<?> updateTransaction(
             @PathVariable Long id,
             @Valid @RequestBody TransactionRequest request,
-            Authentication authentication) {
+            @AuthenticationPrincipal User user) {
         try {
-            User user = (User) authentication.getPrincipal();
             TransactionResponse response = transactionService.updateTransaction(id, request, user);
             return ResponseEntity.ok(response);
         } catch (RuntimeException e) {
@@ -143,9 +124,8 @@ public class TransactionController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteTransaction(
             @PathVariable Long id,
-            Authentication authentication) {
+            @AuthenticationPrincipal User user) {
         try {
-            User user = (User) authentication.getPrincipal();
             transactionService.deleteTransaction(id, user);
             return ResponseEntity.ok(MessageResponse.of("Transaction deleted successfully"));
         } catch (RuntimeException e) {
