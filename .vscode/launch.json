@@ -12,7 +12,7 @@
             "projectName": "ArusKu",
             "cwd": "${workspaceFolder}/backend/ArusKu",
             "env": {
-                "SPRING_PROFILES_ACTIVE": "dev"
+              "SPRING_PROFILES_ACTIVE": "dotenv"
             },
             "args": "",
             "console": "integratedTerminal",

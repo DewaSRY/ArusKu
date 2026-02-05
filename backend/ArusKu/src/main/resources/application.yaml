@@ -1,29 +1,29 @@
 spring:
   application:
-    name: ArusKu
+    name: ${APP_NAME:ArusKu}
   
   datasource:
-    url: jdbc:postgresql://localhost:5436/arusku
-    username: arusku_user
-    password: arusku_password
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5436/arusku}
+    username: ${DATABASE_USERNAME:arusku_user}
+    password: ${DATABASE_PASSWORD:arusku_password}
     driver-class-name: org.postgresql.Driver
   
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
-      ddl-auto: validate
-    show-sql: true
+      ddl-auto: ${HIBERNATE_DDL_AUTO:validate}
+    show-sql: ${SHOW_SQL:true}
     properties:
       hibernate:
-        format_sql: true
+        format_sql: ${FORMAT_SQL:true}
   
   flyway:
-    enabled: true
+    enabled: ${FLYWAY_ENABLED:true}
     locations: classpath:db/migration
     baseline-on-migrate: true
 
 # JWT Configuration
 jwt:
-  secret: your-secret-key-change-this-in-production-min-256-bits
-  access-token-expiration: 900000      # 15 minutes in milliseconds
-  refresh-token-expiration: 604800000  # 7 days in milliseconds
+  secret: ${JWT_SECRET:your-secret-key-change-this-in-production-min-256-bits}
+  access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:900000}      # 15 minutes in milliseconds
+  refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION:604800000}  # 7 days in milliseconds
