@@ -14,13 +14,13 @@ import lombok.NoArgsConstructor;
 @Schema(description = "Filter parameters for category queries")
 public class CategoryFilterDto {
     
-    @Schema(description = "Filter by category type (INCOME or EXPENSE)", example = "EXPENSE", required = false)
+    @Schema(description = "Filter by category type (INCOME or EXPENSE)", example = "EXPENSE")
     private TransactionType type;
     
-    @Schema(description = "Search by category name (case-insensitive)", example = "Makanan", required = false)
+    @Schema(description = "Search by category name (case-insensitive)", example = "Makanan")
     private String name;
     
-    @Schema(description = "Filter by default status", example = "false", required = false)
+    @Schema(description = "Filter by default status", example = "false")
     private Boolean isDefault;
     
     @Schema(description = "Page number (0-indexed)", example = "0", defaultValue = "0")

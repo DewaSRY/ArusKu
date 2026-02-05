@@ -17,20 +17,20 @@ import lombok.NoArgsConstructor;
 @Schema(description = "Request object for creating or updating a category")
 public class CategoryRequest {
     
-    @Schema(description = "Name of the category", example = "Makanan", required = true)
+    @Schema(description = "Name of the category", example = "Makanan")
     @NotBlank(message = "Category name is required")
     @Size(max = 100, message = "Category name must not exceed 100 characters")
     private String name;
     
-    @Schema(description = "Type of category (INCOME or EXPENSE)", example = "EXPENSE", required = true)
+    @Schema(description = "Type of category (INCOME or EXPENSE)", example = "EXPENSE")
     @NotNull(message = "Type is required")
     private TransactionType type;
     
-    @Schema(description = "Icon identifier for the category", example = "food-icon", required = false)
+    @Schema(description = "Icon identifier for the category", example = "food-icon")
     @Size(max = 50, message = "Icon must not exceed 50 characters")
     private String icon;
     
-    @Schema(description = "Color code for the category", example = "#FF5733", required = false)
+    @Schema(description = "Color code for the category", example = "#FF5733")
     @Size(max = 20, message = "Color must not exceed 20 characters")
     private String color;
 }

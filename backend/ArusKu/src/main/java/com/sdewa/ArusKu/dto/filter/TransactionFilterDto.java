@@ -18,27 +18,27 @@ import java.time.LocalDate;
 @Schema(description = "Filter parameters for transaction queries")
 public class TransactionFilterDto {
     
-    @Schema(description = "Filter by transaction type (INCOME or EXPENSE)", example = "EXPENSE", required = false)
+    @Schema(description = "Filter by transaction type (INCOME or EXPENSE)", example = "EXPENSE")
     private TransactionType type;
     
-    @Schema(description = "Filter by category ID", example = "1", required = false)
+    @Schema(description = "Filter by category ID", example = "1")
     private Long categoryId;
     
-    @Schema(description = "Filter by start date (inclusive)", example = "2026-01-01", required = false)
+    @Schema(description = "Filter by start date (inclusive)", example = "2026-01-01")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate startDate;
     
-    @Schema(description = "Filter by end date (inclusive)", example = "2026-01-31", required = false)
+    @Schema(description = "Filter by end date (inclusive)", example = "2026-01-31")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate endDate;
     
-    @Schema(description = "Filter by minimum amount", example = "10000", required = false)
+    @Schema(description = "Filter by minimum amount", example = "10000")
     private BigDecimal minAmount;
     
-    @Schema(description = "Filter by maximum amount", example = "100000", required = false)
+    @Schema(description = "Filter by maximum amount", example = "100000")
     private BigDecimal maxAmount;
     
-    @Schema(description = "Search in description (case-insensitive)", example = "makan", required = false)
+    @Schema(description = "Search in description (case-insensitive)", example = "makan")
     private String description;
     
     @Schema(description = "Page number (0-indexed)", example = "0", defaultValue = "0")
