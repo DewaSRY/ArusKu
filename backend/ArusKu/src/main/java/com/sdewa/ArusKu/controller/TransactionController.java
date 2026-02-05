@@ -1,5 +1,6 @@
 package com.sdewa.ArusKu.controller;
 
+import com.sdewa.ArusKu.dto.filter.TransactionFilterDto;
 import com.sdewa.ArusKu.dto.request.TransactionRequest;
 import com.sdewa.ArusKu.dto.response.MessageResponse;
 import com.sdewa.ArusKu.dto.response.TransactionResponse;
@@ -98,26 +99,15 @@ public class TransactionController {
     }
     
     @Operation(summary = "Filter transactions", 
-               description = "Get transactions with filters: type (INCOME/EXPENSE), category, date range")
+            description = "Get transactions with comprehensive filters: type, category, date range, amount range, description search")
     @ApiResponse(responseCode = "200", description = "Filtered transactions retrieved successfully")
     @GetMapping("/filter")
     public ResponseEntity<Page<TransactionResponse>> getTransactionsByFilter(
-            @Parameter(description = "Transaction type") @RequestParam(required = false) TransactionType type,
-            @Parameter(description = "Category ID") @RequestParam(required = false) Long categoryId,
-            @Parameter(description = "Start date") @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
-            @Parameter(description = "End date") @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
-            @Parameter(description = "Page number") @RequestParam(defaultValue = "0") int page,
-            @Parameter(description = "Page size") @RequestParam(defaultValue = "10") int size,
-            @Parameter(description = "Sort field") @RequestParam(defaultValue = "transactionDate") String sortBy,
-            @Parameter(description = "Sort direction") @RequestParam(defaultValue = "DESC") String direction,
-            Authentication authentication) {
+            TransactionFilterDto filter,
+                    Authentication authentication) {
         
         User user = (User) authentication.getPrincipal();
-        Sort sort = Sort.by(Sort.Direction.fromString(direction), sortBy);
-        Pageable pageable = PageRequest.of(page, size, sort);
-        
-        Page<TransactionResponse> transactions = transactionService.getTransactionsByFilters(
-                user, type, categoryId, startDate, endDate, pageable);
+        Page<TransactionResponse> transactions = transactionService.getTransactionsByFilters(user, filter);
         return ResponseEntity.ok(transactions);
     }
     

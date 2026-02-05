@@ -1,5 +1,6 @@
 package com.sdewa.ArusKu.controller;
 
+import com.sdewa.ArusKu.dto.filter.CategoryFilterDto;
 import com.sdewa.ArusKu.dto.request.CategoryRequest;
 import com.sdewa.ArusKu.dto.response.CategoryResponse;
 import com.sdewa.ArusKu.dto.response.MessageResponse;
@@ -15,6 +16,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -56,10 +58,23 @@ public class CategoryController {
     @GetMapping
     public ResponseEntity<List<CategoryResponse>> getAllCategories(Authentication authentication) {
         User user = (User) authentication.getPrincipal();
+
         List<CategoryResponse> categories = categoryService.getUserCategories(user);
         return ResponseEntity.ok(categories);
     }
     
+    @Operation(summary = "Get categories with filters and pagination", description = "Get paginated categories with optional filters: type, name search, default status")
+    @ApiResponse(responseCode = "200", description = "Filtered categories retrieved successfully")
+    @GetMapping("/filter")
+    public ResponseEntity<Page<CategoryResponse>> getCategoriesWithFilter(
+            CategoryFilterDto filter,
+            Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+
+        Page<CategoryResponse> categories = categoryService.getCategoriesWithFilter(user, filter);
+        return ResponseEntity.ok(categories);
+    }
+
     @Operation(summary = "Get categories by type", description = "Get categories filtered by type (INCOME or EXPENSE)")
     @ApiResponse(responseCode = "200", description = "Categories retrieved successfully")
     @GetMapping("/type/{type}")

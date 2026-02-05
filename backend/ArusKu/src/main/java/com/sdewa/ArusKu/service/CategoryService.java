@@ -1,12 +1,18 @@
 package com.sdewa.ArusKu.service;
 
+import com.sdewa.ArusKu.dto.filter.CategoryFilterDto;
 import com.sdewa.ArusKu.dto.request.CategoryRequest;
 import com.sdewa.ArusKu.dto.response.CategoryResponse;
 import com.sdewa.ArusKu.entity.Category;
 import com.sdewa.ArusKu.entity.User;
 import com.sdewa.ArusKu.enums.TransactionType;
 import com.sdewa.ArusKu.repository.CategoryRepository;
+import com.sdewa.ArusKu.specification.CategorySpecification;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -47,6 +53,15 @@ public class CategoryService {
                 .collect(Collectors.toList());
     }
     
+    @Transactional(readOnly = true)
+    public Page<CategoryResponse> getCategoriesWithFilter(User user, CategoryFilterDto filter) {
+        Sort sort = Sort.by(Sort.Direction.fromString(filter.getSortDirection()), filter.getSortBy());
+        Pageable pageable = PageRequest.of(filter.getPage(), filter.getSize(), sort);
+
+        return categoryRepository.findAll(CategorySpecification.withFilters(user, filter), pageable)
+                .map(this::mapToResponse);
+    }
+
     @Transactional(readOnly = true)
     public List<CategoryResponse> getUserCategoriesByType(User user, TransactionType type) {
         return categoryRepository.findByUserIdAndType(user.getId(), type)

@@ -1,5 +1,6 @@
 package com.sdewa.ArusKu.service;
 
+import com.sdewa.ArusKu.dto.filter.TransactionFilterDto;
 import com.sdewa.ArusKu.dto.request.TransactionRequest;
 import com.sdewa.ArusKu.dto.response.CategoryResponse;
 import com.sdewa.ArusKu.dto.response.TransactionResponse;
@@ -9,9 +10,13 @@ import com.sdewa.ArusKu.entity.User;
 import com.sdewa.ArusKu.enums.TransactionType;
 import com.sdewa.ArusKu.repository.CategoryRepository;
 import com.sdewa.ArusKu.repository.TransactionRepository;
+import com.sdewa.ArusKu.specification.TransactionSpecification;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -62,15 +67,13 @@ public class TransactionService {
     }
     
     @Transactional(readOnly = true)
-    public Page<TransactionResponse> getTransactionsByFilters(
-            User user, 
-            TransactionType type, 
-            Long categoryId,
-            LocalDate startDate, 
-            LocalDate endDate, 
-            Pageable pageable) {
+    public Page<TransactionResponse> getTransactionsByFilters(User user, TransactionFilterDto filter) {
+        Sort sort = Sort.by(Sort.Direction.fromString(filter.getSortDirection()), filter.getSortBy());
+        Pageable pageable = PageRequest.of(filter.getPage(), filter.getSize(), sort);
+
+        Specification<Transaction> spec = TransactionSpecification.withFilters(user, filter);
         
-        return transactionRepository.findByFilters(user.getId(), type, categoryId, startDate, endDate, pageable)
+        return transactionRepository.findAll(spec, pageable)
                 .map(this::mapToResponse);
     }
     
