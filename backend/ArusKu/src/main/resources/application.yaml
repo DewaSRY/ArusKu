@@ -3,7 +3,7 @@ spring:
     name: ArusKu
   
   datasource:
-    url: jdbc:postgresql://localhost:5432/arusku
+    url: jdbc:postgresql://localhost:5436/arusku
     username: arusku_user
     password: arusku_password
     driver-class-name: org.postgresql.Driver

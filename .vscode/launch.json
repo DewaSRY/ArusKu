@@ -1,0 +1,28 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Debug ArusKu Spring Boot",
+            "request": "launch",
+            "mainClass": "com.sdewa.ArusKu.ArusKuApplication",
+            "projectName": "ArusKu",
+            "cwd": "${workspaceFolder}/backend/ArusKu",
+            "env": {
+                "SPRING_PROFILES_ACTIVE": "dev"
+            },
+            "args": "",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        }
+    ]
+}
