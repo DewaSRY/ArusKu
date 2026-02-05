@@ -1,5 +1,6 @@
 package com.sdewa.ArusKu.dto.response;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -9,8 +10,10 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Schema(description = "Generic message response")
 public class MessageResponse {
     
+    @Schema(description = "Response message", example = "Operation completed successfully")
     private String message;
     
     public static MessageResponse of(String message) {
