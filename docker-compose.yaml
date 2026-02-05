@@ -1,0 +1,22 @@
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: arusku-postgres
+    environment:
+      POSTGRES_DB: arusku
+      POSTGRES_USER: arusku_user
+      POSTGRES_PASSWORD: arusku_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - arusku-network
+
+volumes:
+  postgres_data:
+
+networks:
+  arusku-network:
+    driver: bridge 
