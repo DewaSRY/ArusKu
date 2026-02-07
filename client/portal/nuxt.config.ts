@@ -1,61 +1,36 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { resolve } from "pathe";
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
 
   modules: [
-    "@pinia/nuxt",
-    "@nuxtjs/tailwindcss",
-    "@nuxtjs/i18n",
+    "@nuxt/a11y",
     "@nuxt/eslint",
+    "@nuxt/hints",
+    "@nuxt/image",
+    "@nuxt/test-utils",
+    "@nuxt/ui",
     "vuetify-nuxt-module",
   ],
+  css: [
+    "vuetify/styles", // Vuetify base styles
+  ],
 
-  i18n: {
-    vueI18n: "./i18n.config.ts",
-    locales: [
-      {
-        code: "en",
-        iso: "en-US",
-        name: "English",
-        file: "en.json",
-      },
-      {
-        code: "id",
-        iso: "id-ID",
-        name: "Bahasa Indonesia",
-        file: "id.json",
-      },
-    ],
-    defaultLocale: "en",
-    strategy: "no_prefix",
-    langDir: "locales/",
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: "i18n_redirected",
-      redirectOn: "root",
-    },
+  build: {
+    transpile: ["vuetify"],
   },
 
-  runtimeConfig: {
-    public: {
-      apiBaseUrl:
-        process.env.NUXT_PUBLIC_API_BASE_URL || "http://localhost:8080",
-    },
+  alias: {
+    $types: resolve(__dirname, "types"),
+    $components: resolve(__dirname, "components"),
+    $utils: resolve(__dirname, "utils"),
+    $lib: resolve(__dirname, "lib"),
+    $assets: resolve(__dirname, "assets"),
   },
 
-  typescript: {
-    strict: true,
-    typeCheck: true,
-  },
-
-  // Vuetify configuration
   vuetify: {
-    moduleOptions: {
-      /* module specific options */
-    },
     vuetifyOptions: {
-      /* vuetify options */
       theme: {
         defaultTheme: "light",
         themes: {
@@ -63,29 +38,13 @@ export default defineNuxtConfig({
             colors: {
               primary: "#667eea",
               secondary: "#764ba2",
-              accent: "#ffd700",
-              error: "#ff5252",
-              info: "#2196F3",
               success: "#4CAF50",
               warning: "#FFC107",
+              error: "#FF5252",
             },
           },
         },
       },
     },
-  },
-
-  // Tailwind CSS configuration
-  tailwindcss: {
-    cssPath: "~/assets/css/tailwind.css",
-    configPath: "tailwind.config.js",
-  },
-
-  alias: {
-    "@utils": "./app/utils",
-    "@components": "./app/components",
-    "@stores": "./app/stores",
-    "@composables": "./app/composables",
-    "@types": "./app/types",
   },
 });
