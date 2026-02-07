@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "$types/*": ["types/*"],
+      "$utils/*": ["utils/*"],
+      "$lib/*": ["lib/*"],
+      "$components/*": ["components/*"]
+    }
+  }
+}
