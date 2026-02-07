@@ -1,4 +1,13 @@
 {
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "features": "Fitur",
+    "signIn": "Masuk",
+    "signUp": "Daftar",
+    "dashboard": "Dasbor",
+    "signOut": "Keluar"
+  },
   "landing": {
     "hero": {
       "title": "ArusKu",

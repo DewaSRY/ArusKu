@@ -1,4 +1,13 @@
 {
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "features": "Features",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "dashboard": "Dashboard",
+    "signOut": "Sign Out"
+  },
   "landing": {
     "hero": {
       "title": "ArusKu",

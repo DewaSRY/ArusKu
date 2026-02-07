@@ -2,7 +2,9 @@
   <VApp>
     <UApp>
       <NuxtRouteAnnouncer />
-      <NuxtPage />
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
     </UApp>
   </VApp>
 </template>

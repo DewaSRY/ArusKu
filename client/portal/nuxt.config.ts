@@ -10,9 +10,10 @@ export default defineNuxtConfig({
     "@nuxt/hints",
     "@nuxt/image",
     "@nuxt/test-utils",
-    "@nuxt/ui",
     "vuetify-nuxt-module",
     "@nuxtjs/i18n",
+    "@nuxt/fonts",
+    "@nuxt/ui",
   ],
   css: [
     "vuetify/styles", // Vuetify base styles
@@ -54,6 +55,26 @@ export default defineNuxtConfig({
     locales: [
       { code: "en", file: "en.json" },
       { code: "id", file: "id.json" },
+    ],
+  },
+  fonts: {
+    families: [
+      {
+        name: "Inter",
+        provider: "google",
+        weights: ["400", "500", "700"],
+        styles: ["normal", "italic"],
+      },
+      {
+        name: "Inter",
+        provider: "local",
+        src: [
+          "fonts/Inter-VariableFont_opsz,wght.ttf",
+          "/fonts/Inter-Italic-VariableFont_opsz,wght.ttf",
+          "/fonts/Inter-Medium.woff2",
+          "/fonts/Inter-Bold.woff2",
+        ],
+      },
     ],
   },
 });

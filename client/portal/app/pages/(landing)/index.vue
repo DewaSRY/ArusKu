@@ -238,7 +238,7 @@
                 md="6"
               >
                 <div class="d-flex align-start">
-                  <v-avatar color="success" size="32" class="mr-4 mt-1 flex-shrink-0">
+                  <v-avatar color="success" size="32" class="mr-4 mt-1 shrink-0">
                     <v-icon size="20" color="white">mdi-check-bold</v-icon>
                   </v-avatar>
                   <p class="text-body-1">{{ benefit }}</p>
@@ -284,7 +284,11 @@
 </template>
 
 <script setup lang="ts">
-// Meta tags for SEO
+
+definePageMeta({
+  layout: "landing-layout"
+})
+
 useHead({
   title: 'ArusKu - Smart Transaction Management',
   meta: [
@@ -294,6 +298,7 @@ useHead({
     }
   ]
 })
+
 </script>
 
 <style scoped>
