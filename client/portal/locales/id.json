@@ -1,0 +1,84 @@
+{
+  "welcome": "Selamat Datang",
+  "app": {
+    "name": "Portal ArusKu",
+    "description": "Kelola keuangan Anda dengan efektif"
+  },
+  "nav": {
+    "dashboard": "Dasbor",
+    "transactions": "Transaksi",
+    "categories": "Kategori",
+    "settings": "Pengaturan"
+  },
+  "auth": {
+    "login": "Masuk",
+    "signup": "Daftar",
+    "logout": "Keluar",
+    "email": "Email",
+    "password": "Kata Sandi",
+    "confirmPassword": "Konfirmasi Kata Sandi",
+    "forgotPassword": "Lupa Kata Sandi?",
+    "noAccount": "Belum punya akun?",
+    "hasAccount": "Sudah punya akun?",
+    "signIn": "Masuk",
+    "signUp": "Daftar",
+    "welcome": "Selamat datang kembali!",
+    "createAccount": "Buat akun Anda"
+  },
+  "common": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "delete": "Hapus",
+    "edit": "Ubah",
+    "add": "Tambah",
+    "search": "Cari",
+    "filter": "Filter",
+    "loading": "Memuat...",
+    "error": "Terjadi kesalahan",
+    "success": "Berhasil",
+    "confirm": "Konfirmasi",
+    "back": "Kembali",
+    "next": "Selanjutnya",
+    "submit": "Kirim",
+    "language": "Bahasa"
+  },
+  "transaction": {
+    "title": "Transaksi",
+    "add": "Tambah Transaksi",
+    "edit": "Ubah Transaksi",
+    "delete": "Hapus Transaksi",
+    "amount": "Jumlah",
+    "date": "Tanggal",
+    "category": "Kategori",
+    "description": "Deskripsi",
+    "type": "Tipe",
+    "income": "Pemasukan",
+    "expense": "Pengeluaran"
+  },
+  "category": {
+    "title": "Kategori",
+    "add": "Tambah Kategori",
+    "edit": "Ubah Kategori",
+    "delete": "Hapus Kategori",
+    "name": "Nama",
+    "color": "Warna",
+    "icon": "Ikon"
+  },
+  "dashboard": {
+    "title": "Dasbor",
+    "overview": "Ringkasan",
+    "totalIncome": "Total Pemasukan",
+    "totalExpense": "Total Pengeluaran",
+    "balance": "Saldo",
+    "recentTransactions": "Transaksi Terbaru"
+  },
+  "errors": {
+    "required": "Bidang ini wajib diisi",
+    "invalidEmail": "Alamat email tidak valid",
+    "passwordMismatch": "Kata sandi tidak cocok",
+    "minLength": "Panjang minimum adalah {min} karakter",
+    "maxLength": "Panjang maksimum adalah {max} karakter",
+    "networkError": "Kesalahan jaringan. Silakan coba lagi.",
+    "unauthorized": "Tidak terotorisasi. Silakan masuk kembali."
+  }
+}
