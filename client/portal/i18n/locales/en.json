@@ -1,0 +1,74 @@
+{
+  "landing": {
+    "hero": {
+      "title": "ArusKu",
+      "subtitle": "Smart Transaction Management",
+      "tagline": "Take Control of Your Spending, Build a Better Financial Future",
+      "description": "Track every transaction, understand your spending patterns, and make wiser financial decisions with ArusKu.",
+      "cta": {
+        "getStarted": "Get Started",
+        "learnMore": "Learn More"
+      }
+    },
+    "about": {
+      "title": "About ArusKu",
+      "subtitle": "Your Personal Finance Companion",
+      "description": "ArusKu is a comprehensive transaction recording application designed to help you track every penny you spend. Our mission is to empower users with insights into their spending habits, enabling them to make smarter financial decisions and achieve their financial goals.",
+      "mission": {
+        "title": "Our Mission",
+        "description": "To help individuals and families achieve financial wellness by providing easy-to-use tools for tracking, analyzing, and optimizing their spending."
+      },
+      "vision": {
+        "title": "Our Vision",
+        "description": "A world where everyone has the financial awareness and tools needed to make confident, informed decisions about their money."
+      }
+    },
+    "features": {
+      "title": "Why Choose ArusKu?",
+      "subtitle": "Powerful Features to Transform Your Financial Life",
+      "items": {
+        "tracking": {
+          "title": "Easy Transaction Tracking",
+          "description": "Record every transaction quickly and effortlessly. Never lose track of where your money goes."
+        },
+        "insights": {
+          "title": "Smart Spending Insights",
+          "description": "Get detailed analytics and visualizations of your spending patterns to understand your financial behavior."
+        },
+        "categories": {
+          "title": "Customizable Categories",
+          "description": "Organize your expenses with flexible categories that match your lifestyle and needs."
+        },
+        "budget": {
+          "title": "Budget Planning",
+          "description": "Set budgets and receive alerts when you're approaching your spending limits."
+        },
+        "reports": {
+          "title": "Detailed Reports",
+          "description": "Generate comprehensive financial reports to review your progress and identify opportunities for savings."
+        },
+        "secure": {
+          "title": "Secure & Private",
+          "description": "Your financial data is encrypted and protected. We prioritize your privacy and security."
+        }
+      }
+    },
+    "benefits": {
+      "title": "Benefits You'll Love",
+      "items": {
+        "awareness": "Gain complete awareness of your spending habits",
+        "control": "Take control of your financial future",
+        "savings": "Identify opportunities to save money",
+        "goals": "Achieve your financial goals faster",
+        "stress": "Reduce financial stress and anxiety",
+        "decisions": "Make informed financial decisions with confidence"
+      }
+    },
+    "cta": {
+      "title": "Start Your Financial Journey Today",
+      "description": "Join thousands of users who have transformed their financial lives with ArusKu.",
+      "button": "Sign Up Now",
+      "note": "Free to start. No credit card required."
+    }
+  }
+}

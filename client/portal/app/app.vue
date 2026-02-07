@@ -1,6 +1,8 @@
 <template>
   <VApp>
-    <NuxtRouteAnnouncer />
-    <NuxtPage />
+    <UApp>
+      <NuxtRouteAnnouncer />
+      <NuxtPage />
+    </UApp>
   </VApp>
 </template>

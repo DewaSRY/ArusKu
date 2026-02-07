@@ -1,0 +1,74 @@
+{
+  "landing": {
+    "hero": {
+      "title": "ArusKu",
+      "subtitle": "Manajemen Transaksi Cerdas",
+      "tagline": "Kendalikan Pengeluaran Anda, Bangun Masa Depan Finansial yang Lebih Baik",
+      "description": "Catat setiap transaksi, pahami pola pengeluaran Anda, dan buat keputusan finansial yang lebih bijak dengan ArusKu.",
+      "cta": {
+        "getStarted": "Mulai Sekarang",
+        "learnMore": "Pelajari Lebih Lanjut"
+      }
+    },
+    "about": {
+      "title": "Tentang ArusKu",
+      "subtitle": "Pendamping Keuangan Pribadi Anda",
+      "description": "ArusKu adalah aplikasi pencatatan transaksi komprehensif yang dirancang untuk membantu Anda melacak setiap rupiah yang Anda belanjakan. Misi kami adalah memberdayakan pengguna dengan wawasan tentang kebiasaan pengeluaran mereka, memungkinkan mereka membuat keputusan finansial yang lebih cerdas dan mencapai tujuan keuangan mereka.",
+      "mission": {
+        "title": "Misi Kami",
+        "description": "Membantu individu dan keluarga mencapai kesejahteraan finansial dengan menyediakan alat yang mudah digunakan untuk melacak, menganalisis, dan mengoptimalkan pengeluaran mereka."
+      },
+      "vision": {
+        "title": "Visi Kami",
+        "description": "Dunia di mana setiap orang memiliki kesadaran finansial dan alat yang diperlukan untuk membuat keputusan yang percaya diri dan terinformasi tentang uang mereka."
+      }
+    },
+    "features": {
+      "title": "Mengapa Memilih ArusKu?",
+      "subtitle": "Fitur Canggih untuk Mengubah Kehidupan Finansial Anda",
+      "items": {
+        "tracking": {
+          "title": "Pencatatan Transaksi Mudah",
+          "description": "Catat setiap transaksi dengan cepat dan mudah. Jangan pernah kehilangan jejak kemana uang Anda pergi."
+        },
+        "insights": {
+          "title": "Wawasan Pengeluaran Cerdas",
+          "description": "Dapatkan analitik dan visualisasi terperinci dari pola pengeluaran Anda untuk memahami perilaku finansial Anda."
+        },
+        "categories": {
+          "title": "Kategori yang Dapat Disesuaikan",
+          "description": "Atur pengeluaran Anda dengan kategori fleksibel yang sesuai dengan gaya hidup dan kebutuhan Anda."
+        },
+        "budget": {
+          "title": "Perencanaan Anggaran",
+          "description": "Tetapkan anggaran dan terima peringatan ketika Anda mendekati batas pengeluaran Anda."
+        },
+        "reports": {
+          "title": "Laporan Terperinci",
+          "description": "Hasilkan laporan keuangan komprehensif untuk meninjau kemajuan Anda dan mengidentifikasi peluang penghematan."
+        },
+        "secure": {
+          "title": "Aman & Privat",
+          "description": "Data keuangan Anda dienkripsi dan dilindungi. Kami memprioritaskan privasi dan keamanan Anda."
+        }
+      }
+    },
+    "benefits": {
+      "title": "Manfaat yang Akan Anda Sukai",
+      "items": {
+        "awareness": "Dapatkan kesadaran penuh tentang kebiasaan pengeluaran Anda",
+        "control": "Kendalikan masa depan finansial Anda",
+        "savings": "Identifikasi peluang untuk menghemat uang",
+        "goals": "Capai tujuan keuangan Anda lebih cepat",
+        "stress": "Kurangi stres dan kecemasan finansial",
+        "decisions": "Buat keputusan finansial yang terinformasi dengan percaya diri"
+      }
+    },
+    "cta": {
+      "title": "Mulai Perjalanan Finansial Anda Hari Ini",
+      "description": "Bergabunglah dengan ribuan pengguna yang telah mengubah kehidupan finansial mereka dengan ArusKu.",
+      "button": "Daftar Sekarang",
+      "note": "Gratis untuk memulai. Tidak perlu kartu kredit."
+    }
+  }
+}

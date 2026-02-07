@@ -12,9 +12,11 @@ export default defineNuxtConfig({
     "@nuxt/test-utils",
     "@nuxt/ui",
     "vuetify-nuxt-module",
+    "@nuxtjs/i18n",
   ],
   css: [
     "vuetify/styles", // Vuetify base styles
+    "$assets/css/main.css",
   ],
 
   build: {
@@ -46,5 +48,12 @@ export default defineNuxtConfig({
         },
       },
     },
+  },
+  i18n: {
+    defaultLocale: "en",
+    locales: [
+      { code: "en", file: "en.json" },
+      { code: "id", file: "id.json" },
+    ],
   },
 });
