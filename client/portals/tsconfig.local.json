@@ -5,7 +5,8 @@
       "$types/*": ["types/*"],
       "$utils/*": ["utils/*"],
       "$lib/*": ["lib/*"],
-      "$components/*": ["components/*"]
+      "$components/*": ["components/*"],
+      "$assets/*": ["assets/*"]
     }
   }
 }

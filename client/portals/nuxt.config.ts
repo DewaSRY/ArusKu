@@ -11,14 +11,16 @@ export default defineNuxtConfig({
     "@nuxt/ui",
     "@nuxt/a11y",
     "vuetify-nuxt-module",
+    "@nuxtjs/tailwindcss",
   ],
   alias: {
     $types: resolve(__dirname, "types"),
     $components: resolve(__dirname, "components"),
     $utils: resolve(__dirname, "utils"),
     $lib: resolve(__dirname, "lib"),
+    $assets: resolve(__dirname, "assets"),
   },
-
+  css: ["@/assets/css/main.css"],
   runtimeConfig: {
     public: {
       apiBaseUrl:
