@@ -3,62 +3,69 @@ definePageMeta({
   middleware: 'guest',
 })
 
+const { t } = useI18n()
+
 const features = [
   {
     icon: '💰',
-    title: 'Track Income & Expenses',
-    description: 'Easily record all your financial transactions in one place',
+    title: t('landing.features.trackIncome.title'),
+    description: t('landing.features.trackIncome.description'),
   },
   {
     icon: '📊',
-    title: 'Smart Analytics',
-    description: 'Get insights into your spending patterns with detailed reports',
+    title: t('landing.features.smartAnalytics.title'),
+    description: t('landing.features.smartAnalytics.description'),
   },
   {
     icon: '🏷️',
-    title: 'Custom Categories',
-    description: 'Organize transactions with customizable income and expense categories',
+    title: t('landing.features.customCategories.title'),
+    description: t('landing.features.customCategories.description'),
   },
   {
     icon: '🔒',
-    title: 'Secure & Private',
-    description: 'Your financial data is encrypted and protected with JWT authentication',
+    title: t('landing.features.securePrivate.title'),
+    description: t('landing.features.securePrivate.description'),
   },
   {
     icon: '📱',
-    title: 'Easy to Use',
-    description: 'Simple and intuitive interface for managing your finances',
+    title: t('landing.features.easyToUse.title'),
+    description: t('landing.features.easyToUse.description'),
   },
   {
     icon: '📈',
-    title: 'Real-time Balance',
-    description: 'See your current balance and financial health at a glance',
+    title: t('landing.features.realtimeBalance.title'),
+    description: t('landing.features.realtimeBalance.description'),
   },
 ]
+
 </script>
 
 <template>
   <div class="landing-page">
+    <!-- Language Switcher -->
+    <div class="language-switcher-container">
+      <LanguageSwitcher />
+    </div>
+
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
         <div class="hero-content">
           <h1 class="hero-title">
-            Welcome to <span class="brand">ArusKu</span>
+            {{ $t('landing.hero.welcomeTo') }} <span class="brand">{{ $t('landing.hero.appName') }}</span>
           </h1>
           <p class="hero-subtitle">
-            Take control of your finances with smart income and expense tracking
+            {{ $t('landing.hero.subtitle') }}
           </p>
           <p class="hero-description">
-            Track every rupiah, understand your spending patterns, and achieve your financial goals with ArusKu - 
-            your personal finance management companion.
+            {{ $t('landing.hero.description') }}
           </p>
           <div class="hero-actions">
             <NuxtLink to="/signup" class="btn btn-primary">
-              Get Started Free
+              {{ $t('landing.hero.getStartedFree') }}
             </NuxtLink>
             <NuxtLink to="/login" class="btn btn-secondary">
-              Sign In
+              {{ $t('landing.hero.signIn') }}
             </NuxtLink>
           </div>
         </div>
@@ -68,7 +75,7 @@ const features = [
     <!-- Features Section -->
     <section class="features">
       <div class="container">
-        <h2 class="section-title">Why Choose ArusKu?</h2>
+        <h2 class="section-title">{{ $t('landing.features.title') }}</h2>
         <div class="features-grid">
           <div v-for="feature in features" :key="feature.title" class="feature-card">
             <div class="feature-icon">{{ feature.icon }}</div>
@@ -83,12 +90,12 @@ const features = [
     <section class="cta">
       <div class="container">
         <div class="cta-content">
-          <h2 class="cta-title">Ready to Start Managing Your Finances?</h2>
+          <h2 class="cta-title">{{ $t('landing.cta.title') }}</h2>
           <p class="cta-description">
-            Join ArusKu today and take the first step towards financial freedom
+            {{ $t('landing.cta.description') }}
           </p>
           <NuxtLink to="/signup" class="btn btn-primary btn-large">
-            Create Free Account
+            {{ $t('landing.cta.createAccount') }}
           </NuxtLink>
         </div>
       </div>
@@ -97,7 +104,7 @@ const features = [
     <!-- Footer -->
     <footer class="footer">
       <div class="container">
-        <p>&copy; {{ new Date().getFullYear() }} ArusKu. All rights reserved.</p>
+        <p>{{ $t('landing.footer.copyright', { year: new Date().getFullYear() }) }}</p>
       </div>
     </footer>
   </div>
@@ -107,6 +114,14 @@ const features = [
 .landing-page {
   min-height: 100vh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+}
+
+.language-switcher-container {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 1000;
 }
 
 .container {

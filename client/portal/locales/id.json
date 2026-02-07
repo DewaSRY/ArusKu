@@ -15,6 +15,7 @@
     "signup": "Daftar",
     "logout": "Keluar",
     "email": "Email",
+    "username": "Nama Pengguna",
     "password": "Kata Sandi",
     "confirmPassword": "Konfirmasi Kata Sandi",
     "forgotPassword": "Lupa Kata Sandi?",
@@ -23,7 +24,111 @@
     "signIn": "Masuk",
     "signUp": "Daftar",
     "welcome": "Selamat datang kembali!",
-    "createAccount": "Buat akun Anda"
+    "createAccount": "Buat akun Anda",
+    "enterEmail": "Masukkan email Anda",
+    "enterUsername": "Masukkan nama pengguna Anda",
+    "enterPassword": "Masukkan kata sandi Anda",
+    "chooseUsername": "Pilih nama pengguna",
+    "createPassword": "Buat kata sandi (min 6 karakter)",
+    "confirmYourPassword": "Konfirmasi kata sandi Anda",
+    "joinArusku": "Bergabunglah dengan ArusKu dan mulai mengelola keuangan Anda",
+    "creatingAccount": "Membuat akun...",
+    "accountCreated": "Akun berhasil dibuat! Mengalihkan ke halaman masuk..."
+  },
+  "landing": {
+    "hero": {
+      "welcomeTo": "Selamat datang di",
+      "appName": "ArusKu",
+      "subtitle": "Kendalikan keuangan Anda dengan pelacakan pemasukan dan pengeluaran yang cerdas",
+      "description": "Lacak setiap rupiah, pahami pola pengeluaran Anda, dan capai tujuan keuangan Anda dengan ArusKu - pendamping manajemen keuangan pribadi Anda.",
+      "getStartedFree": "Mulai Gratis",
+      "signIn": "Masuk"
+    },
+    "features": {
+      "title": "Mengapa Memilih ArusKu?",
+      "trackIncome": {
+        "title": "Lacak Pemasukan & Pengeluaran",
+        "description": "Catat semua transaksi keuangan Anda dengan mudah di satu tempat"
+      },
+      "smartAnalytics": {
+        "title": "Analitik Cerdas",
+        "description": "Dapatkan wawasan tentang pola pengeluaran Anda dengan laporan terperinci"
+      },
+      "customCategories": {
+        "title": "Kategori Kustom",
+        "description": "Atur transaksi dengan kategori pemasukan dan pengeluaran yang dapat disesuaikan"
+      },
+      "securePrivate": {
+        "title": "Aman & Pribadi",
+        "description": "Data keuangan Anda dienkripsi dan dilindungi dengan autentikasi JWT"
+      },
+      "easyToUse": {
+        "title": "Mudah Digunakan",
+        "description": "Antarmuka yang sederhana dan intuitif untuk mengelola keuangan Anda"
+      },
+      "realtimeBalance": {
+        "title": "Saldo Real-time",
+        "description": "Lihat saldo dan kesehatan keuangan Anda sekilas"
+      }
+    },
+    "cta": {
+      "title": "Siap Mulai Mengelola Keuangan Anda?",
+      "description": "Bergabunglah dengan ArusKu hari ini dan ambil langkah pertama menuju kebebasan finansial",
+      "createAccount": "Buat Akun Gratis"
+    },
+    "footer": {
+      "copyright": "© {year} ArusKu. Semua hak dilindungi."
+    }
+  },
+  "demo": {
+    "title": "Galeri Komponen",
+    "description": "Jelajahi pustaka komponen kami yang dibangun dengan Tailwind CSS dan Vuetify",
+    "tabs": {
+      "tailwind": "Komponen Tailwind",
+      "vuetify": "Komponen Vuetify"
+    },
+    "tailwind": {
+      "buttons": "Tombol",
+      "forms": "Formulir",
+      "cards": "Kartu",
+      "primary": "Utama",
+      "secondary": "Sekunder",
+      "danger": "Bahaya",
+      "formTitle": "Contoh Formulir",
+      "firstNameLabel": "Nama Depan",
+      "firstNamePlaceholder": "Masukkan nama depan Anda",
+      "lastNameLabel": "Nama Belakang",
+      "lastNamePlaceholder": "Masukkan nama belakang Anda",
+      "emailLabel": "Email",
+      "emailPlaceholder": "email@anda.com",
+      "submitButton": "Kirim Formulir",
+      "cardTitle": "Judul Kartu",
+      "cardDescription": "Ini adalah contoh komponen kartu yang diberi gaya dengan kelas utilitas Tailwind CSS.",
+      "learnMore": "Pelajari Lebih Lanjut"
+    },
+    "vuetify": {
+      "buttons": "Tombol",
+      "forms": "Formulir",
+      "cards": "Kartu",
+      "lists": "Daftar",
+      "elevated": "Terangkat",
+      "outlined": "Garis Tepi",
+      "text": "Teks",
+      "formTitle": "Formulir Kontak",
+      "nameLabel": "Nama",
+      "messageLabel": "Pesan",
+      "agreeLabel": "Saya setuju dengan syarat dan ketentuan",
+      "sendButton": "Kirim Pesan",
+      "cardTitle": "Kartu dengan Aksi",
+      "cardSubtitle": "Subjudul",
+      "cardText": "Kartu ini mendemonstrasikan komponen Material Design dari Vuetify.",
+      "action1": "Aksi 1",
+      "action2": "Aksi 2",
+      "listTitle": "Daftar Fitur",
+      "listItem1": "Material Design",
+      "listItem2": "Tata Letak Responsif",
+      "listItem3": "Kustomisasi Tema"
+    }
   },
   "common": {
     "save": "Simpan",
@@ -70,7 +175,24 @@
     "totalIncome": "Total Pemasukan",
     "totalExpense": "Total Pengeluaran",
     "balance": "Saldo",
-    "recentTransactions": "Transaksi Terbaru"
+    "recentTransactions": "Transaksi Terbaru",
+    "welcomeBack": "Selamat datang kembali, {username}!",
+    "welcomeTitle": "🎉 Selamat datang di ArusKu!",
+    "welcomeMessage": "Dasbor Anda sudah siap. Mulai dengan menambahkan transaksi pertama Anda atau membuat kategori.",
+    "yourAccount": "Akun Anda:",
+    "quickLinks": "🚀 Tautan Cepat:",
+    "comingSoon": "📊 Segera Hadir:",
+    "viewDemo": "Lihat Demo Tailwind + Vuetify",
+    "features": {
+      "title": "Aksi Cepat",
+      "viewTransactions": "Lihat semua transaksi pemasukan dan pengeluaran Anda",
+      "manageCategories": "Atur transaksi Anda dengan kategori kustom",
+      "analytics": "Dapatkan wawasan terperinci tentang pola pengeluaran Anda",
+      "transactionManagement": "Antarmuka manajemen transaksi",
+      "categoryManagement": "Manajemen kategori",
+      "financialReports": "Laporan dan analitik keuangan",
+      "budgetTracking": "Pelacakan anggaran"
+    }
   },
   "errors": {
     "required": "Bidang ini wajib diisi",

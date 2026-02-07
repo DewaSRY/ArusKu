@@ -3,6 +3,7 @@ definePageMeta({
   middleware: 'auth',
 })
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const { userInfo } = storeToRefs(authStore)
 const router = useRouter()
@@ -19,12 +20,15 @@ const handleLogout = async () => {
       <div class="container">
         <div class="header-content">
           <div>
-            <h1 class="dashboard-title">Dashboard</h1>
-            <p class="dashboard-subtitle">Welcome back, {{ userInfo.username }}!</p>
+            <h1 class="dashboard-title">{{ $t('dashboard.title') }}</h1>
+            <p class="dashboard-subtitle">{{ $t('dashboard.welcomeBack', { username: userInfo.username }) }}</p>
           </div>
-          <button @click="handleLogout" class="btn btn-logout">
-            Logout
-          </button>
+          <div class="header-actions">
+            <LanguageSwitcher />
+            <button class="btn btn-logout" @click="handleLogout">
+              {{ $t('auth.logout') }}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -32,28 +36,28 @@ const handleLogout = async () => {
     <div class="dashboard-content">
       <div class="container">
         <div class="welcome-card">
-          <h2>🎉 Welcome to ArusKu!</h2>
-          <p>Your dashboard is ready. Start by adding your first transaction or creating categories.</p>
+          <h2>{{ $t('dashboard.welcomeTitle') }}</h2>
+          <p>{{ $t('dashboard.welcomeMessage') }}</p>
           <div class="info-box">
-            <p><strong>Your Account:</strong></p>
-            <p>Username: {{ userInfo.username }}</p>
-            <p>Email: {{ userInfo.email }}</p>
+            <p><strong>{{ $t('dashboard.yourAccount') }}</strong></p>
+            <p>{{ $t('auth.username') }}: {{ userInfo.username }}</p>
+            <p>{{ $t('auth.email') }}: {{ userInfo.email }}</p>
           </div>
           <div class="quick-links">
-            <h3>🚀 Quick Links:</h3>
+            <h3>{{ $t('dashboard.quickLinks') }}</h3>
             <div class="link-buttons">
               <NuxtLink to="/demo" class="btn btn-primary">
-                View Tailwind + Vuetify Demo
+                {{ $t('dashboard.viewDemo') }}
               </NuxtLink>
             </div>
           </div>
           <div class="coming-soon">
-            <h3>📊 Coming Soon:</h3>
+            <h3>{{ $t('dashboard.comingSoon') }}</h3>
             <ul>
-              <li>Transaction management interface</li>
-              <li>Category management</li>
-              <li>Financial reports and analytics</li>
-              <li>Budget tracking</li>
+              <li>{{ $t('dashboard.features.transactionManagement') }}</li>
+              <li>{{ $t('dashboard.features.categoryManagement') }}</li>
+              <li>{{ $t('dashboard.features.financialReports') }}</li>
+              <li>{{ $t('dashboard.features.budgetTracking') }}</li>
             </ul>
           </div>
         </div>
@@ -86,6 +90,12 @@ const handleLogout = async () => {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
   gap: 1rem;
 }
 

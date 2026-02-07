@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "@nuxtjs/tailwindcss",
     "@nuxtjs/i18n",
+    "@nuxt/eslint",
     "vuetify-nuxt-module",
   ],
 
@@ -28,7 +29,6 @@ export default defineNuxtConfig({
     ],
     defaultLocale: "en",
     strategy: "no_prefix",
-    lazy: true,
     langDir: "locales/",
     detectBrowserLanguage: {
       useCookie: true,
@@ -46,7 +46,7 @@ export default defineNuxtConfig({
 
   typescript: {
     strict: true,
-    typeCheck: false,
+    typeCheck: true,
   },
 
   // Vuetify configuration

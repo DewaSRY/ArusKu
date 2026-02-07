@@ -3,6 +3,7 @@ definePageMeta({
   middleware: 'guest',
 })
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const router = useRouter()
 
@@ -24,47 +25,53 @@ const handleLogin = async () => {
     // Redirect to dashboard on success
     router.push('/dashboard')
   } catch (err: any) {
-    error.value = err.response?.data?.message || 'Login failed. Please check your credentials.'
+    error.value = err.response?.data?.message || t('errors.unauthorized')
   } finally {
     loading.value = false
   }
 }
+
 </script>
 
 <template>
   <div class="auth-page">
+    <!-- Language Switcher -->
+    <div class="language-switcher-container">
+      <LanguageSwitcher />
+    </div>
+
     <div class="auth-container">
       <div class="auth-card">
         <div class="auth-header">
-          <h1 class="auth-title">Welcome Back</h1>
-          <p class="auth-subtitle">Sign in to your ArusKu account</p>
+          <h1 class="auth-title">{{ $t('auth.welcome') }}</h1>
+          <p class="auth-subtitle">{{ $t('auth.signIn') }} to your ArusKu account</p>
         </div>
 
-        <form @submit.prevent="handleLogin" class="auth-form">
+        <form class="auth-form" @submit.prevent="handleLogin">
           <div class="form-group">
-            <label for="username" class="form-label">Username</label>
+            <label for="username" class="form-label">{{ $t('auth.username') }}</label>
             <input
               id="username"
               v-model="form.username"
               type="text"
               class="form-input"
-              placeholder="Enter your username"
+              :placeholder="$t('auth.enterUsername')"
               required
               autocomplete="username"
-            />
+            >
           </div>
 
           <div class="form-group">
-            <label for="password" class="form-label">Password</label>
+            <label for="password" class="form-label">{{ $t('auth.password') }}</label>
             <input
               id="password"
               v-model="form.password"
               type="password"
               class="form-input"
-              placeholder="Enter your password"
+              :placeholder="$t('auth.enterPassword')"
               required
               autocomplete="current-password"
-            />
+            >
           </div>
 
           <div v-if="error" class="error-message">
@@ -72,16 +79,16 @@ const handleLogin = async () => {
           </div>
 
           <button type="submit" class="btn btn-primary btn-full" :disabled="loading">
-            {{ loading ? 'Signing in...' : 'Sign In' }}
+            {{ loading ? $t('common.loading') : $t('auth.signIn') }}
           </button>
         </form>
 
         <div class="auth-footer">
           <p>
-            Don't have an account?
-            <NuxtLink to="/signup" class="auth-link">Sign up</NuxtLink>
+            {{ $t('auth.noAccount') }}
+            <NuxtLink to="/signup" class="auth-link">{{ $t('auth.signUp') }}</NuxtLink>
           </p>
-          <NuxtLink to="/" class="auth-link">Back to home</NuxtLink>
+          <NuxtLink to="/" class="auth-link">{{ $t('common.back') }} to home</NuxtLink>
         </div>
       </div>
     </div>
@@ -96,6 +103,14 @@ const handleLogin = async () => {
   justify-content: center;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 2rem;
+  position: relative;
+}
+
+.language-switcher-container {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 1000;
 }
 
 .auth-container {

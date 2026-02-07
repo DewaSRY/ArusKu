@@ -3,6 +3,7 @@ definePageMeta({
   middleware: 'auth',
 })
 
+const { t } = useI18n()
 const snackbar = ref(false)
 const snackbarText = ref('')
 const drawer = ref(true)
@@ -18,11 +19,11 @@ const showSnackbar = (text: string) => {
   <v-app>
     <!-- App Bar -->
     <v-app-bar color="primary" prominent>
-      <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
+      <v-app-bar-nav-icon @click="drawer = !drawer"/>
       <v-toolbar-title class="text-white font-bold">
-        ArusKu - Tailwind + Vuetify Demo
+        ArusKu - {{ $t('demo.title') }}
       </v-toolbar-title>
-      <v-spacer></v-spacer>
+      <v-spacer/>
       <v-btn icon to="/dashboard">
         <v-icon>mdi-view-dashboard</v-icon>
       </v-btn>
@@ -31,10 +32,10 @@ const showSnackbar = (text: string) => {
     <!-- Navigation Drawer -->
     <v-navigation-drawer v-model="drawer" permanent>
       <v-list>
-        <v-list-item prepend-icon="mdi-home" title="Dashboard" to="/dashboard"></v-list-item>
-        <v-list-item prepend-icon="mdi-palette" title="Styles Demo" to="/demo" active></v-list-item>
-        <v-list-item prepend-icon="mdi-account" title="Profile"></v-list-item>
-        <v-list-item prepend-icon="mdi-cog" title="Settings"></v-list-item>
+        <v-list-item prepend-icon="mdi-home" :title="$t('dashboard.title')" to="/dashboard"/>
+        <v-list-item prepend-icon="mdi-palette" :title="$t('demo.title')" to="/demo" active/>
+        <v-list-item prepend-icon="mdi-account" title="Profile"/>
+        <v-list-item prepend-icon="mdi-cog" :title="$t('nav.settings')"/>
       </v-list>
     </v-navigation-drawer>
 
@@ -42,19 +43,19 @@ const showSnackbar = (text: string) => {
     <v-main>
       <v-container fluid class="pa-6">
         <div class="mb-8">
-          <h1 class="text-4xl font-bold text-gradient mb-2">Styling Framework Demo</h1>
-          <p class="text-gray-600">Both Tailwind CSS and Vuetify are configured and working!</p>
+          <h1 class="text-4xl font-bold text-gradient mb-2">{{ $t('demo.title') }}</h1>
+          <p class="text-gray-600">{{ $t('demo.description') }}</p>
         </div>
 
         <!-- Tabs -->
         <v-tabs v-model="selectedTab" bg-color="primary" class="mb-6">
           <v-tab value="tailwind">
             <v-icon start>mdi-wind</v-icon>
-            Tailwind CSS
+            {{ $t('demo.tabs.tailwind') }}
           </v-tab>
           <v-tab value="vuetify">
             <v-icon start>mdi-vuetify</v-icon>
-            Vuetify
+            {{ $t('demo.tabs.vuetify') }}
           </v-tab>
           <v-tab value="combined">
             <v-icon start>mdi-merge</v-icon>
@@ -67,37 +68,37 @@ const showSnackbar = (text: string) => {
           <v-window-item value="tailwind">
             <div class="space-y-6">
               <div class="card">
-                <h2 class="text-2xl font-bold mb-4 text-primary-600">Tailwind CSS Components</h2>
+                <h2 class="text-2xl font-bold mb-4 text-primary-600">{{ $t('demo.tabs.tailwind') }}</h2>
                 
                 <!-- Buttons -->
                 <div class="mb-6">
-                  <h3 class="text-xl font-semibold mb-3">Buttons</h3>
+                  <h3 class="text-xl font-semibold mb-3">{{ $t('demo.tailwind.buttons') }}</h3>
                   <div class="flex flex-wrap gap-3">
-                    <button class="btn btn-primary">Primary Button</button>
-                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-primary">{{ $t('demo.tailwind.primary') }}</button>
+                    <button class="btn btn-secondary">{{ $t('demo.tailwind.secondary') }}</button>
                     <button class="btn btn-outline">Outline Button</button>
-                    <button class="btn bg-green-500 text-white hover:bg-green-600">Success</button>
-                    <button class="btn bg-red-500 text-white hover:bg-red-600">Danger</button>
+                    <button class="btn bg-green-500 text-white hover:bg-green-600">{{ $t('common.success') }}</button>
+                    <button class="btn bg-red-500 text-white hover:bg-red-600">{{ $t('demo.tailwind.danger') }}</button>
                   </div>
                 </div>
 
                 <!-- Cards Grid -->
                 <div class="mb-6">
-                  <h3 class="text-xl font-semibold mb-3">Cards</h3>
+                  <h3 class="text-xl font-semibold mb-3">{{ $t('demo.tailwind.cards') }}</h3>
                   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="card hover:shadow-xl transition-shadow">
                       <div class="text-4xl mb-2">💰</div>
-                      <h4 class="text-lg font-bold mb-2">Total Balance</h4>
+                      <h4 class="text-lg font-bold mb-2">{{ $t('dashboard.balance') }}</h4>
                       <p class="text-3xl font-bold text-primary">Rp 5,000,000</p>
                     </div>
                     <div class="card hover:shadow-xl transition-shadow bg-gradient-to-br from-green-400 to-green-600 text-white">
                       <div class="text-4xl mb-2">📈</div>
-                      <h4 class="text-lg font-bold mb-2">Income</h4>
+                      <h4 class="text-lg font-bold mb-2">{{ $t('transaction.income') }}</h4>
                       <p class="text-3xl font-bold">Rp 8,000,000</p>
                     </div>
                     <div class="card hover:shadow-xl transition-shadow bg-gradient-to-br from-red-400 to-red-600 text-white">
                       <div class="text-4xl mb-2">📉</div>
-                      <h4 class="text-lg font-bold mb-2">Expenses</h4>
+                      <h4 class="text-lg font-bold mb-2">{{ $t('transaction.expense') }}</h4>
                       <p class="text-3xl font-bold">Rp 3,000,000</p>
                     </div>
                   </div>
@@ -105,17 +106,17 @@ const showSnackbar = (text: string) => {
 
                 <!-- Form Elements -->
                 <div class="mb-6">
-                  <h3 class="text-xl font-semibold mb-3">Form Elements</h3>
+                  <h3 class="text-xl font-semibold mb-3">{{ $t('demo.tailwind.forms') }}</h3>
                   <div class="space-y-4 max-w-md">
-                    <input type="text" class="input" placeholder="Enter your name" />
-                    <input type="email" class="input" placeholder="Enter your email" />
+                    <input type="text" class="input" :placeholder="$t('demo.tailwind.firstNamePlaceholder')" >
+                    <input type="email" class="input" :placeholder="$t('auth.enterEmail')" >
                     <select class="input">
-                      <option>Select category</option>
+                      <option>{{ $t('category.title') }}</option>
                       <option>Food</option>
                       <option>Transport</option>
                       <option>Entertainment</option>
                     </select>
-                    <textarea class="input" rows="3" placeholder="Description"></textarea>
+                    <textarea class="input" rows="3" :placeholder="$t('transaction.description')"/>
                   </div>
                 </div>
 
@@ -123,8 +124,8 @@ const showSnackbar = (text: string) => {
                 <div>
                   <h3 class="text-xl font-semibold mb-3">Badges & Tags</h3>
                   <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">Income</span>
-                    <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-semibold">Expense</span>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">{{ $t('transaction.income') }}</span>
+                    <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-semibold">{{ $t('transaction.expense') }}</span>
                     <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-semibold">Active</span>
                     <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-semibold">Pending</span>
                     <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold">Premium</span>
@@ -138,18 +139,18 @@ const showSnackbar = (text: string) => {
           <v-window-item value="vuetify">
             <div class="space-y-6">
               <v-card>
-                <v-card-title class="text-h5">Vuetify Components</v-card-title>
+                <v-card-title class="text-h5">{{ $t('demo.tabs.vuetify') }}</v-card-title>
                 <v-card-text>
                   <!-- Buttons -->
                   <div class="mb-6">
-                    <h3 class="text-h6 mb-3">Buttons</h3>
+                    <h3 class="text-h6 mb-3">{{ $t('demo.vuetify.buttons') }}</h3>
                     <div class="d-flex flex-wrap gap-2">
-                      <v-btn color="primary">Primary</v-btn>
-                      <v-btn color="secondary">Secondary</v-btn>
-                      <v-btn color="success">Success</v-btn>
-                      <v-btn color="error">Error</v-btn>
-                      <v-btn variant="outlined" color="primary">Outlined</v-btn>
-                      <v-btn variant="text" color="primary">Text</v-btn>
+                      <v-btn color="primary">{{ $t('demo.tailwind.primary') }}</v-btn>
+                      <v-btn color="secondary">{{ $t('demo.tailwind.secondary') }}</v-btn>
+                      <v-btn color="success">{{ $t('common.success') }}</v-btn>
+                      <v-btn color="error">{{ $t('common.error') }}</v-btn>
+                      <v-btn variant="outlined" color="primary">{{ $t('demo.vuetify.outlined') }}</v-btn>
+                      <v-btn variant="text" color="primary">{{ $t('demo.vuetify.text') }}</v-btn>
                       <v-btn variant="tonal" color="primary">Tonal</v-btn>
                     </div>
                   </div>
@@ -167,10 +168,10 @@ const showSnackbar = (text: string) => {
                   <div class="mb-6">
                     <h3 class="text-h6 mb-3">Chips</h3>
                     <div class="d-flex flex-wrap gap-2">
-                      <v-chip color="primary">Primary</v-chip>
-                      <v-chip color="secondary">Secondary</v-chip>
-                      <v-chip color="success">Success</v-chip>
-                      <v-chip color="error">Error</v-chip>
+                      <v-chip color="primary">{{ $t('demo.tailwind.primary') }}</v-chip>
+                      <v-chip color="secondary">{{ $t('demo.tailwind.secondary') }}</v-chip>
+                      <v-chip color="success">{{ $t('common.success') }}</v-chip>
+                      <v-chip color="error">{{ $t('common.error') }}</v-chip>
                       <v-chip closable>Closable</v-chip>
                       <v-chip prepend-icon="mdi-account">With Icon</v-chip>
                     </div>
@@ -178,23 +179,23 @@ const showSnackbar = (text: string) => {
 
                   <!-- Text Fields -->
                   <div class="mb-6">
-                    <h3 class="text-h6 mb-3">Text Fields</h3>
+                    <h3 class="text-h6 mb-3">{{ $t('demo.vuetify.forms') }}</h3>
                     <v-row>
                       <v-col cols="12" md="6">
-                        <v-text-field label="Username" variant="outlined"></v-text-field>
+                        <v-text-field :label="$t('auth.username')" variant="outlined"/>
                       </v-col>
                       <v-col cols="12" md="6">
-                        <v-text-field label="Email" type="email" variant="outlined"></v-text-field>
+                        <v-text-field :label="$t('auth.email')" type="email" variant="outlined"/>
                       </v-col>
                       <v-col cols="12" md="6">
-                        <v-text-field label="Password" type="password" variant="filled"></v-text-field>
+                        <v-text-field :label="$t('auth.password')" type="password" variant="filled"/>
                       </v-col>
                       <v-col cols="12" md="6">
                         <v-select
-                          label="Category"
+                          :label="$t('category.title')"
                           :items="['Food', 'Transport', 'Entertainment', 'Bills']"
                           variant="outlined"
-                        ></v-select>
+                        />
                       </v-col>
                     </v-row>
                   </div>
@@ -218,12 +219,12 @@ const showSnackbar = (text: string) => {
                       indeterminate
                       color="primary"
                       :size="50"
-                    ></v-progress-circular>
+                    />
                   </div>
                 </v-card-text>
                 <v-card-actions>
                   <v-btn color="primary" @click="showSnackbar('Vuetify is awesome!')">Show Snackbar</v-btn>
-                  <v-btn color="secondary">Learn More</v-btn>
+                  <v-btn color="secondary">{{ $t('demo.tailwind.learnMore') }}</v-btn>
                 </v-card-actions>
               </v-card>
             </div>
@@ -247,17 +248,17 @@ const showSnackbar = (text: string) => {
                             label="Full Name"
                             variant="outlined"
                             class="rounded-lg"
-                          ></v-text-field>
+                          />
                           <v-text-field
                             label="Email Address"
                             type="email"
                             variant="outlined"
-                          ></v-text-field>
+                          />
                           <v-select
                             label="Account Type"
                             :items="['Personal', 'Business', 'Premium']"
                             variant="outlined"
-                          ></v-select>
+                          />
                         </div>
                       </v-form>
                     </div>
@@ -345,7 +346,7 @@ const showSnackbar = (text: string) => {
     <!-- Snackbar -->
     <v-snackbar v-model="snackbar" :timeout="3000" color="success">
       {{ snackbarText }}
-      <template v-slot:actions>
+      <template #actions>
         <v-btn variant="text" @click="snackbar = false">Close</v-btn>
       </template>
     </v-snackbar>

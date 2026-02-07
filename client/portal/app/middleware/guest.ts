@@ -1,4 +1,4 @@
-export default defineNuxtRouteMiddleware((to, from) => {
+export default defineNuxtRouteMiddleware((_to, _from) => {
   const authStore = useAuthStore()
 
   // If user is already authenticated, redirect to home/dashboard

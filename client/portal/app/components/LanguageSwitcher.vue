@@ -1,6 +1,6 @@
 <template>
   <v-menu>
-    <template v-slot:activator="{ props }">
+    <template #activator="{ props }">
       <v-btn
         v-bind="props"
         icon
@@ -12,12 +12,12 @@
     </template>
     <v-list>
       <v-list-item
-        v-for="locale in availableLocales"
-        :key="locale.code"
-        :active="locale.code === currentLocale"
-        @click="switchLocale(locale.code)"
+        v-for="loc in availableLocales"
+        :key="loc.code"
+        :active="loc.code === currentLocale"
+        @click="switchLocale(loc.code)"
       >
-        <v-list-item-title>{{ locale.name }}</v-list-item-title>
+        <v-list-item-title>{{ loc.name }}</v-list-item-title>
       </v-list-item>
     </v-list>
   </v-menu>
@@ -30,6 +30,6 @@ const availableLocales = computed(() => locales.value)
 const currentLocale = computed(() => locale.value)
 
 const switchLocale = (newLocale: string) => {
-  locale.value = newLocale
+  locale.value = newLocale as typeof locale.value
 }
 </script>

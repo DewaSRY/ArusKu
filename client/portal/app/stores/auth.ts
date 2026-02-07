@@ -138,7 +138,7 @@ export const useAuthStore = defineStore('auth', {
      * Persist tokens to localStorage
      */
     persistTokens(data: JwtResponse) {
-      if (process.client) {
+      if (import.meta.client) {
         localStorage.setItem('accessToken', data.accessToken)
         localStorage.setItem('refreshToken', data.refreshToken)
         localStorage.setItem('username', data.username)
@@ -150,7 +150,7 @@ export const useAuthStore = defineStore('auth', {
      * Clear persisted tokens
      */
     clearPersistedTokens() {
-      if (process.client) {
+      if (import.meta.client) {
         localStorage.removeItem('accessToken')
         localStorage.removeItem('refreshToken')
         localStorage.removeItem('username')
@@ -162,7 +162,7 @@ export const useAuthStore = defineStore('auth', {
      * Restore auth state from localStorage
      */
     restoreAuthState() {
-      if (process.client) {
+      if (import.meta.client) {
         const accessToken = localStorage.getItem('accessToken')
         const refreshToken = localStorage.getItem('refreshToken')
         const username = localStorage.getItem('username')

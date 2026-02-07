@@ -3,6 +3,7 @@ definePageMeta({
   middleware: 'guest',
 })
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const router = useRouter()
 
@@ -20,13 +21,13 @@ const success = ref(false)
 const handleSignup = async () => {
   // Validate passwords match
   if (form.value.password !== form.value.confirmPassword) {
-    error.value = 'Passwords do not match'
+    error.value = t('errors.passwordMismatch')
     return
   }
 
   // Validate password length
   if (form.value.password.length < 6) {
-    error.value = 'Password must be at least 6 characters long'
+    error.value = t('errors.minLength', { min: 6 })
     return
   }
 
@@ -47,7 +48,7 @@ const handleSignup = async () => {
       router.push('/login')
     }, 2000)
   } catch (err: any) {
-    error.value = err.response?.data?.message || 'Signup failed. Please try again.'
+    error.value = err.response?.data?.message || t('errors.networkError')
   } finally {
     loading.value = false
   }
@@ -56,73 +57,78 @@ const handleSignup = async () => {
 
 <template>
   <div class="auth-page">
+    <!-- Language Switcher -->
+    <div class="language-switcher-container">
+      <LanguageSwitcher />
+    </div>
+
     <div class="auth-container">
       <div class="auth-card">
         <div class="auth-header">
-          <h1 class="auth-title">Create Account</h1>
-          <p class="auth-subtitle">Join ArusKu and start managing your finances</p>
+          <h1 class="auth-title">{{ $t('auth.createAccount') }}</h1>
+          <p class="auth-subtitle">{{ $t('auth.joinArusku') }}</p>
         </div>
 
         <div v-if="success" class="success-message">
           <div class="success-icon">✓</div>
-          <p>Account created successfully! Redirecting to login...</p>
+          <p>{{ $t('auth.accountCreated') }}</p>
         </div>
 
-        <form v-else @submit.prevent="handleSignup" class="auth-form">
+        <form v-else class="auth-form" @submit.prevent="handleSignup">
           <div class="form-group">
-            <label for="username" class="form-label">Username</label>
+            <label for="username" class="form-label">{{ $t('auth.username') }}</label>
             <input
               id="username"
               v-model="form.username"
               type="text"
               class="form-input"
-              placeholder="Choose a username"
+              :placeholder="$t('auth.chooseUsername')"
               required
               minlength="3"
               maxlength="50"
               autocomplete="username"
-            />
+            >
           </div>
 
           <div class="form-group">
-            <label for="email" class="form-label">Email</label>
+            <label for="email" class="form-label">{{ $t('auth.email') }}</label>
             <input
               id="email"
               v-model="form.email"
               type="email"
               class="form-input"
-              placeholder="Enter your email"
+              :placeholder="$t('auth.enterEmail')"
               required
               maxlength="100"
               autocomplete="email"
-            />
+            >
           </div>
 
           <div class="form-group">
-            <label for="password" class="form-label">Password</label>
+            <label for="password" class="form-label">{{ $t('auth.password') }}</label>
             <input
               id="password"
               v-model="form.password"
               type="password"
               class="form-input"
-              placeholder="Create a password (min 6 characters)"
+              :placeholder="$t('auth.createPassword')"
               required
               minlength="6"
               autocomplete="new-password"
-            />
+            >
           </div>
 
           <div class="form-group">
-            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <label for="confirmPassword" class="form-label">{{ $t('auth.confirmPassword') }}</label>
             <input
               id="confirmPassword"
               v-model="form.confirmPassword"
               type="password"
               class="form-input"
-              placeholder="Confirm your password"
+              :placeholder="$t('auth.confirmYourPassword')"
               required
               autocomplete="new-password"
-            />
+            >
           </div>
 
           <div v-if="error" class="error-message">
@@ -130,16 +136,16 @@ const handleSignup = async () => {
           </div>
 
           <button type="submit" class="btn btn-primary btn-full" :disabled="loading">
-            {{ loading ? 'Creating account...' : 'Create Account' }}
+            {{ loading ? $t('auth.creatingAccount') : $t('auth.createAccount') }}
           </button>
         </form>
 
         <div class="auth-footer">
           <p>
-            Already have an account?
-            <NuxtLink to="/login" class="auth-link">Sign in</NuxtLink>
+            {{ $t('auth.hasAccount') }}
+            <NuxtLink to="/login" class="auth-link">{{ $t('auth.signIn') }}</NuxtLink>
           </p>
-          <NuxtLink to="/" class="auth-link">Back to home</NuxtLink>
+          <NuxtLink to="/" class="auth-link">{{ $t('common.back') }} to home</NuxtLink>
         </div>
       </div>
     </div>
@@ -154,6 +160,14 @@ const handleSignup = async () => {
   justify-content: center;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 2rem;
+  position: relative;
+}
+
+.language-switcher-container {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 1000;
 }
 
 .auth-container {
