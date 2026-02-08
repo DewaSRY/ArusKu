@@ -14,6 +14,7 @@ export default defineNuxtConfig({
     "@nuxtjs/i18n",
     "@nuxt/fonts",
     "@nuxt/ui",
+    "@nuxtjs/color-mode",
   ],
   css: [
     "vuetify/styles", // Vuetify base styles
@@ -35,9 +36,19 @@ export default defineNuxtConfig({
   vuetify: {
     vuetifyOptions: {
       theme: {
-        defaultTheme: "light",
+        defaultTheme: "dark",
         themes: {
           light: {
+            colors: {
+              primary: "#667eea",
+              secondary: "#764ba2",
+              success: "#4CAF50",
+              warning: "#FFC107",
+              error: "#FF5252",
+            },
+          },
+          dark: {
+            dark: true,
             colors: {
               primary: "#667eea",
               secondary: "#764ba2",
@@ -76,5 +87,16 @@ export default defineNuxtConfig({
         ],
       },
     ],
+  },
+  colorMode: {
+    preference: "system", // Respect system preference
+    fallback: "light", // fallback value if not system preference found
+    hid: "nuxt-color-mode-script",
+    globalName: "__NUXT_COLOR_MODE__",
+    componentName: "ColorScheme",
+    classPrefix: "",
+    classSuffix: "", // Nuxt UI works best with an empty suffix
+    storageKey: "nuxt-color-mode",
+    dataValue: "theme", // This is important for Nuxt UI
   },
 });

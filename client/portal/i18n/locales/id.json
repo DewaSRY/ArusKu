@@ -79,5 +79,57 @@
       "button": "Daftar Sekarang",
       "note": "Gratis untuk memulai. Tidak perlu kartu kredit."
     }
+  },
+  "signin": {
+    "title": "Selamat Datang Kembali",
+    "subtitle": "Masuk ke akun ArusKu Anda",
+    "email": "Alamat Email",
+    "emailPlaceholder": "Masukkan email Anda",
+    "password": "Kata Sandi",
+    "passwordPlaceholder": "Masukkan kata sandi Anda",
+    "rememberMe": "Ingat saya",
+    "forgotPassword": "Lupa kata sandi?",
+    "signInButton": "Masuk",
+    "noAccount": "Belum punya akun?",
+    "signUpLink": "Daftar sekarang",
+    "orContinueWith": "Atau lanjutkan dengan",
+    "emailRequired": "Email wajib diisi",
+    "emailInvalid": "Masukkan email yang valid",
+    "passwordRequired": "Kata sandi wajib diisi",
+    "passwordMinLength": "Kata sandi minimal 6 karakter",
+    "success": "Berhasil masuk!",
+    "error": "Email atau kata sandi salah"
+  },
+  "signup": {
+    "title": "Buat Akun Anda",
+    "subtitle": "Mulai perjalanan finansial Anda dengan ArusKu",
+    "fullName": "Nama Lengkap",
+    "fullNamePlaceholder": "Masukkan nama lengkap Anda",
+    "email": "Alamat Email",
+    "emailPlaceholder": "Masukkan email Anda",
+    "password": "Kata Sandi",
+    "passwordPlaceholder": "Buat kata sandi",
+    "confirmPassword": "Konfirmasi Kata Sandi",
+    "confirmPasswordPlaceholder": "Konfirmasi kata sandi Anda",
+    "agreeToTerms": "Saya setuju dengan Syarat dan Ketentuan",
+    "signUpButton": "Buat Akun",
+    "hasAccount": "Sudah punya akun?",
+    "signInLink": "Masuk",
+    "orContinueWith": "Atau lanjutkan dengan",
+    "nameRequired": "Nama lengkap wajib diisi",
+    "nameMinLength": "Nama minimal 2 karakter",
+    "emailRequired": "Email wajib diisi",
+    "emailInvalid": "Masukkan email yang valid",
+    "passwordRequired": "Kata sandi wajib diisi",
+    "passwordMinLength": "Kata sandi minimal 6 karakter",
+    "passwordStrength": "Gunakan kombinasi huruf, angka dan simbol",
+    "confirmPasswordRequired": "Konfirmasi kata sandi Anda",
+    "passwordMismatch": "Kata sandi tidak cocok",
+    "termsRequired": "Anda harus menyetujui syarat dan ketentuan",
+    "success": "Akun berhasil dibuat!",
+    "error": "Gagal membuat akun. Silakan coba lagi."
+  },
+  "common": {
+
   }
 }
