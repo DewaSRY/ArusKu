@@ -1,15 +1,12 @@
 <template>
   <div class="w-full max-w-md mx-auto">
     <!-- Header -->
-    <UiFormHeader
+    <FormHeaderUi
       :title="$t('signup.title')"
       :subtitle="$t('signup.subtitle')"
     />
 
 
-    <!-- <UDivider :label="$t('signup.orContinueWith')" class="my-6" /> -->
-
-    <!-- Sign Up Form -->
     <UCard
       :ui="{
         body: 'p-6 sm:p-8 space-y-6',
@@ -19,17 +16,20 @@
     >
       <UForm
         ref="formRef"
+        :schema="SignupRequestFormSchema"
         :state="formState"
         class="space-y-4"
+         :validate="validate"
+        :validate-on="['blur', 'change', 'input']""
         @submit="onSubmit"
       >
         <div class="flex flex-col gap-2">
           <!-- Full Name Field -->
           <TextInputUi
-            v-model="formState.fullName"
+            v-model="formState.username"
             :label="$t('signup.fullName')"
             :placeholder="$t('signup.fullNamePlaceholder')"
-            name="fullName"
+            name="username"
             required
           />
 
@@ -65,7 +65,7 @@
           <SubmitButtonUi
             :label="$t('signup.signUpButton')"
             :loading="isLoading"
-            :disabled="!agreeToTerms"
+            :disabled="isFormInvalid || isLoading"
           />
         </div>
       </UForm>
@@ -94,83 +94,56 @@ import PasswordInputUi from "../ui/password-input-ui.vue";
 import TextInputUi from "../ui/text-input-ui.vue";
 import EmailInputUi from "../ui/email-input-ui.vue";
 import SubmitButtonUi from "../ui/submit-button-ui.vue";
-import type { FormSubmitEvent } from "@nuxt/ui";
+import FormHeaderUi from "../ui/form-header-ui.vue";
+import type { FormSubmitEvent, FormError, Form  } from "@nuxt/ui";
+import { API_AUTH_SIGNUP } from "$constants/api-path";
+
+import type { SignupRequest , SignupRequestForm} from "$types/requests";
+import { SignupRequestFormSchema } from "$types/requests";
 
 const { t } = useI18n();
-
-// const formRef = ref();
-const agreeToTerms = ref(false);
+const formRef = ref<Form<SignupRequestForm> | null>(null)
+const defaultState: Partial<SignupRequestForm> = {};
 const isLoading = ref(false);
-
-interface SignUpForm {
-  fullName?: string;
-  email?: string;
-  password?: string;
-  confirmPassword?: string;
-}
-
-const formState = reactive<SignUpForm>({
-  fullName: undefined,
-  email: undefined,
-  password: undefined,
-  confirmPassword: undefined,
-});
+const formState = reactive<Partial<SignupRequestForm> >(defaultState);
+  
+const isFormInvalid = computed<boolean>(() => {
+  if(!formRef.value?.dirty){
+    return false
+  }
+  return (formRef.value?.errors?.length ?? 0) > 0
+})
 
 const toast = useToast();
 
-const handleGoogleSignUp = () => {
-  toast.add({
-    title: "Google Sign Up",
-    description: "Google authentication coming soon!",
-    icon: "i-simple-icons-google",
-  });
-};
 
-const handleFacebookSignUp = () => {
-  toast.add({
-    title: "Facebook Sign Up",
-    description: "Facebook authentication coming soon!",
-    icon: "i-simple-icons-facebook",
-  });
-};
+function validate(state: Partial<SignupRequestForm>): FormError[] {
+  const errors:FormError<string>[] = []
+  if (!state.email) errors.push({ name: 'email', message: 'Required' })
+  if (!state.password) errors.push({ name: 'password', message: 'Required' })
+  if(state.password && state.confirmPassword){
+    if(state.password !== state.confirmPassword){
+      errors.push({name: 'confirmPassword', message: "password confirmation don\'t match'"})
+    }
+  } 
+  return errors
+}
 
-async function onSubmit(event: FormSubmitEvent<SignUpForm>) {
-  // Validate passwords match
-  if (formState.password !== formState.confirmPassword) {
-    toast.add({
-      title: t("signup.passwordMismatch"),
-      description: "Please make sure your passwords match.",
-      color: "error",
-      icon: "i-heroicons-x-circle",
-    });
-    return;
-  }
 
-  // Validate terms agreement
-  if (!agreeToTerms.value) {
-    toast.add({
-      title: t("signup.termsRequired"),
-      color: "warning",
-      icon: "i-heroicons-exclamation-triangle",
-    });
-    return;
-  }
-
+async function onSubmit(event: FormSubmitEvent<SignupRequestForm>) {
   isLoading.value = true;
 
   try {
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const body: SignupRequest = {
+      email: event.data.email,
+      password: event.data.password,
+      username: event.data.username,
+    };
 
-    // TODO: Replace with actual API call
-    // const response = await $fetch('/api/auth/register', {
-    //   method: 'POST',
-    //   body: {
-    //     name: formState.fullName,
-    //     email: formState.email,
-    //     password: formState.password
-    //   }
-    // })
+    await $fetch(API_AUTH_SIGNUP, {
+      method: "POST",
+      body,
+    });
 
     toast.add({
       title: t("signup.success"),
@@ -179,8 +152,7 @@ async function onSubmit(event: FormSubmitEvent<SignUpForm>) {
       icon: "i-heroicons-check-circle",
     });
 
-    // Redirect to sign in or dashboard after successful registration
-    // await navigateTo('/auth/sign-in')
+    await navigateTo("/dashboard");
   } catch (error) {
     toast.add({
       title: t("signup.error"),
@@ -190,10 +162,7 @@ async function onSubmit(event: FormSubmitEvent<SignUpForm>) {
     });
   } finally {
     isLoading.value = false;
+    Object.assign(formState, defaultState);
   }
 }
 </script>
-
-<style scoped>
-/* Add custom animations if needed */
-</style>

@@ -1,5 +1,5 @@
 <template>
-  <UFormGroup
+  <UFormField
     :label="label"
     :name="name"
     :required="required"
@@ -24,7 +24,7 @@
         />
       </template>
     </UInput>
-  </UFormGroup>
+  </UFormField>
 </template>
 
 <script setup lang="ts">

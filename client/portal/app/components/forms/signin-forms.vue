@@ -1,7 +1,7 @@
 <template>
   <div class="w-full max-w-md mx-auto">
     <!-- Header -->
-    <UiFormHeader
+    <FormHeaderUi
       :title="$t('signin.title')"
       :subtitle="$t('signin.subtitle')"
     />
@@ -11,7 +11,7 @@
         body: 'p-6 sm:p-8 space-y-6',
       }"
       as="div"
-      variant="soft"
+      variant="subtle"
     >
       <UForm
         :schema="LoginRequestSchema"
@@ -22,10 +22,10 @@
         <div class="flex flex-col gap-2">
           <!-- Email Field -->
           <EmailInputUi
-            v-model="formState.username"
+            v-model="formState.email"
             :label="$t('signin.email')"
             :placeholder="$t('signin.emailPlaceholder')"
-            name="username"
+            name="email"
             required
           />
 
@@ -37,13 +37,13 @@
             name="password"
             required
           />
-  
-        <!-- Sign In Button -->
-        <SubmitButtonUi
-          :label="$t('signin.signInButton')"
-          :loading="isLoading"
-        />
-              </div>
+
+          <!-- Sign In Button -->
+          <SubmitButtonUi
+            :label="$t('signin.signInButton')"
+            :loading="isLoading"
+          />
+        </div>
       </UForm>
     </UCard>
 
@@ -70,50 +70,44 @@ import PasswordInputUi from "../ui/password-input-ui.vue";
 // import TextInputUi from "../ui/text-input-ui.vue";
 import EmailInputUi from "../ui/email-input-ui.vue";
 import SubmitButtonUi from "../ui/submit-button-ui.vue";
+import FormHeaderUi from "../ui/form-header-ui.vue";
+import type { FormSubmitEvent, FormError, Form } from "@nuxt/ui";
 
 import type { LoginRequest } from "$types/requests";
 import { LoginRequestSchema } from "$types/requests";
-import type { FormSubmitEvent } from "@nuxt/ui";
-
+import { API_AUTH_SIGNIN } from "$constants/api-path";
 const { t } = useI18n();
 
+const defaultState: Partial<LoginRequest> = {};
 const formState = reactive<Partial<LoginRequest>>({
   password: undefined,
-  username: undefined,
+  email: undefined,
 });
 
 const toast = useToast();
-// const rememberMe = ref(false);
 const isLoading = ref(false);
+const formRef = ref<Form<LoginRequest> | null>(null);
 
-const handleGoogleSignIn = () => {
-  toast.add({
-    title: "Google Sign In",
-    description: "Google authentication coming soon!",
-    icon: "i-simple-icons-google",
-  });
-};
-
-const handleFacebookSignIn = () => {
-  toast.add({
-    title: "Facebook Sign In",
-    description: "Facebook authentication coming soon!",
-    icon: "i-simple-icons-facebook",
-  });
-};
+const isFormInvalid = computed<boolean>(() => {
+  if (!formRef.value?.dirty) {
+    return false;
+  }
+  return (formRef.value?.errors?.length ?? 0) > 0;
+});
 
 async function onSubmit(event: FormSubmitEvent<LoginRequest>) {
   isLoading.value = true;
 
   try {
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const body: LoginRequest = {
+      email: event.data.email,
+      password: event.data.password,
+    };
 
-    // TODO: Replace with actual API call
-    // const response = await $fetch('/api/auth/login', {
-    //   method: 'POST',
-    //   body: event.data
-    // });
+    await $fetch(API_AUTH_SIGNIN, {
+      method: "POST",
+      body,
+    });
 
     toast.add({
       title: t("signin.success"),
@@ -122,8 +116,7 @@ async function onSubmit(event: FormSubmitEvent<LoginRequest>) {
       icon: "i-heroicons-check-circle",
     });
 
-    // Redirect to dashboard after successful login
-    // await navigateTo('/dashboard');
+    await navigateTo("/dashboard");
   } catch (error) {
     toast.add({
       title: t("signin.error"),
@@ -133,6 +126,7 @@ async function onSubmit(event: FormSubmitEvent<LoginRequest>) {
     });
   } finally {
     isLoading.value = false;
+    Object.assign(formState, defaultState);
   }
 }
 </script>

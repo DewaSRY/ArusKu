@@ -29,10 +29,10 @@ export default defineNuxtConfig({
     $types: resolve(__dirname, "types"),
     $components: resolve(__dirname, "components"),
     $utils: resolve(__dirname, "utils"),
-    $lib: resolve(__dirname, "lib"),
+    $libs: resolve(__dirname, "libs"),
     $assets: resolve(__dirname, "assets"),
+    $constants: resolve(__dirname, "constants"),
   },
-
   vuetify: {
     vuetifyOptions: {
       theme: {
@@ -98,5 +98,10 @@ export default defineNuxtConfig({
     classSuffix: "", // Nuxt UI works best with an empty suffix
     storageKey: "nuxt-color-mode",
     dataValue: "theme", // This is important for Nuxt UI
+  },
+  runtimeConfig: {
+    public: {
+      apiBase: process.env.NUXT_PUBLIC_API_BASE,
+    },
   },
 });

@@ -1,10 +1,9 @@
 <template>
-  <UFormGroup
+  <UFormField
     :label="label"
     :name="name"
     :required="required"
     :help="help"
-    :error="error"
   >
     <UInput
       :model-value="modelValue"
@@ -16,7 +15,7 @@
       @update:model-value="$emit('update:modelValue', $event)"
       class="w-full"
     />
-  </UFormGroup>
+  </UFormField>
 </template>
 
 <script setup lang="ts">
@@ -30,7 +29,6 @@ interface Props {
   size?: 'sm' | 'md' | 'lg' | 'xl'
   icon?: string
   help?: string
-  error?: string
 }
 
 withDefaults(defineProps<Props>(), {
@@ -43,7 +41,6 @@ withDefaults(defineProps<Props>(), {
   size: 'xl',
   icon: 'i-heroicons-user',
   help: '',
-  error: ''
 })
 
 defineEmits<{

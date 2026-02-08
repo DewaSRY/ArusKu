@@ -1,10 +1,9 @@
 <template>
-  <UFormGroup
+  <UFormField
     :label="label"
     :name="name"
     :required="required"
     :help="help"
-    :error="error"
   >
     <UInput
       :model-value="modelValue"
@@ -25,7 +24,7 @@
         />
       </template>
     </UInput>
-  </UFormGroup>
+  </UFormField>
 </template>
 
 <script setup lang="ts">
@@ -39,7 +38,6 @@ interface Props {
   size?: 'sm' | 'md' | 'lg' | 'xl'
   icon?: string
   help?: string
-  error?: string
 }
 
 withDefaults(defineProps<Props>(), {
@@ -52,7 +50,6 @@ withDefaults(defineProps<Props>(), {
   size: 'xl',
   icon: 'i-heroicons-lock-closed',
   help: '',
-  error: ''
 })
 
 const emit = defineEmits<{

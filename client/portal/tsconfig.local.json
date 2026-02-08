@@ -5,9 +5,10 @@
     "paths": {
       "$types/*": ["types/*"],
       "$utils/*": ["utils/*"],
-      "$lib/*": ["lib/*"],
+      "$libs/*": ["libs/*"],
       "$components/*": ["components/*"],
-      "$assets/*": ["assets/*"]
+      "$assets/*": ["assets/*"],
+      "$constants/*": ["constants/*"]
     }
   }
 }
