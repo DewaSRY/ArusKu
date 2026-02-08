@@ -14,11 +14,11 @@ import lombok.NoArgsConstructor;
 @Schema(description = "Request object for user login")
 public class LoginRequest {
     
-    @Schema(description = "Username", example = "johndoe")
-    @NotBlank(message = "Username is required")
-    private String username;
+    @Schema(description = "email", example = "dev@example.com")
+    @NotBlank(message = "email is required")
+    private String email;
     
-    @Schema(description = "Password", example = "password123")
+    @Schema(description = "Password", example = "Password123")
     @NotBlank(message = "Password is required")
     private String password;
 }

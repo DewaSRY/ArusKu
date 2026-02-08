@@ -1,6 +1,5 @@
-package com.sdewa.ArusKu.config;
+package com.sdewa.ArusKu.filters;
 
-import com.sdewa.ArusKu.service.UserDetailsServiceImpl;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,6 +13,9 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
+
+import com.sdewa.ArusKu.service.impl.UserDetailsServiceImpl;
+import com.sdewa.ArusKu.utils.JwtUtil;
 
 import java.io.IOException;
 
@@ -35,6 +37,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             
             if (jwt != null && jwtUtil.extractUsername(jwt) != null) {
                 String username = jwtUtil.extractUsername(jwt);
+
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
                 
                 if (jwtUtil.validateToken(jwt, userDetails)) {

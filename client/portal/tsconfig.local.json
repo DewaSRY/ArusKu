@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "types": ["@nuxtjs/i18n"],
+    "baseUrl": ".",
+    "paths": {
+      "$types/*": ["types/*"],
+      "$utils/*": ["utils/*"],
+      "$libs/*": ["libs/*"],
+      "$components/*": ["components/*"],
+      "$assets/*": ["assets/*"],
+      "$constants/*": ["constants/*"]
+    }
+  }
+}

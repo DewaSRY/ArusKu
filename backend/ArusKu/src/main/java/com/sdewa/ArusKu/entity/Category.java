@@ -39,6 +39,7 @@ public class Category {
     private String color;
     
     @Column(name = "is_default")
+    @Builder.Default()
     private Boolean isDefault = false;
     
     @Column(name = "created_at", nullable = false, updatable = false)

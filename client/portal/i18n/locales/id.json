@@ -1,0 +1,135 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "features": "Fitur",
+    "signIn": "Masuk",
+    "signUp": "Daftar",
+    "dashboard": "Dasbor",
+    "signOut": "Keluar"
+  },
+  "landing": {
+    "hero": {
+      "title": "ArusKu",
+      "subtitle": "Manajemen Transaksi Cerdas",
+      "tagline": "Kendalikan Pengeluaran Anda, Bangun Masa Depan Finansial yang Lebih Baik",
+      "description": "Catat setiap transaksi, pahami pola pengeluaran Anda, dan buat keputusan finansial yang lebih bijak dengan ArusKu.",
+      "cta": {
+        "getStarted": "Mulai Sekarang",
+        "learnMore": "Pelajari Lebih Lanjut"
+      }
+    },
+    "about": {
+      "title": "Tentang ArusKu",
+      "subtitle": "Pendamping Keuangan Pribadi Anda",
+      "description": "ArusKu adalah aplikasi pencatatan transaksi komprehensif yang dirancang untuk membantu Anda melacak setiap rupiah yang Anda belanjakan. Misi kami adalah memberdayakan pengguna dengan wawasan tentang kebiasaan pengeluaran mereka, memungkinkan mereka membuat keputusan finansial yang lebih cerdas dan mencapai tujuan keuangan mereka.",
+      "mission": {
+        "title": "Misi Kami",
+        "description": "Membantu individu dan keluarga mencapai kesejahteraan finansial dengan menyediakan alat yang mudah digunakan untuk melacak, menganalisis, dan mengoptimalkan pengeluaran mereka."
+      },
+      "vision": {
+        "title": "Visi Kami",
+        "description": "Dunia di mana setiap orang memiliki kesadaran finansial dan alat yang diperlukan untuk membuat keputusan yang percaya diri dan terinformasi tentang uang mereka."
+      }
+    },
+    "features": {
+      "title": "Mengapa Memilih ArusKu?",
+      "subtitle": "Fitur Canggih untuk Mengubah Kehidupan Finansial Anda",
+      "items": {
+        "tracking": {
+          "title": "Pencatatan Transaksi Mudah",
+          "description": "Catat setiap transaksi dengan cepat dan mudah. Jangan pernah kehilangan jejak kemana uang Anda pergi."
+        },
+        "insights": {
+          "title": "Wawasan Pengeluaran Cerdas",
+          "description": "Dapatkan analitik dan visualisasi terperinci dari pola pengeluaran Anda untuk memahami perilaku finansial Anda."
+        },
+        "categories": {
+          "title": "Kategori yang Dapat Disesuaikan",
+          "description": "Atur pengeluaran Anda dengan kategori fleksibel yang sesuai dengan gaya hidup dan kebutuhan Anda."
+        },
+        "budget": {
+          "title": "Perencanaan Anggaran",
+          "description": "Tetapkan anggaran dan terima peringatan ketika Anda mendekati batas pengeluaran Anda."
+        },
+        "reports": {
+          "title": "Laporan Terperinci",
+          "description": "Hasilkan laporan keuangan komprehensif untuk meninjau kemajuan Anda dan mengidentifikasi peluang penghematan."
+        },
+        "secure": {
+          "title": "Aman & Privat",
+          "description": "Data keuangan Anda dienkripsi dan dilindungi. Kami memprioritaskan privasi dan keamanan Anda."
+        }
+      }
+    },
+    "benefits": {
+      "title": "Manfaat yang Akan Anda Sukai",
+      "items": {
+        "awareness": "Dapatkan kesadaran penuh tentang kebiasaan pengeluaran Anda",
+        "control": "Kendalikan masa depan finansial Anda",
+        "savings": "Identifikasi peluang untuk menghemat uang",
+        "goals": "Capai tujuan keuangan Anda lebih cepat",
+        "stress": "Kurangi stres dan kecemasan finansial",
+        "decisions": "Buat keputusan finansial yang terinformasi dengan percaya diri"
+      }
+    },
+    "cta": {
+      "title": "Mulai Perjalanan Finansial Anda Hari Ini",
+      "description": "Bergabunglah dengan ribuan pengguna yang telah mengubah kehidupan finansial mereka dengan ArusKu.",
+      "button": "Daftar Sekarang",
+      "note": "Gratis untuk memulai. Tidak perlu kartu kredit."
+    }
+  },
+  "signin": {
+    "title": "Selamat Datang Kembali",
+    "subtitle": "Masuk ke akun ArusKu Anda",
+    "email": "Alamat Email",
+    "emailPlaceholder": "Masukkan email Anda",
+    "password": "Kata Sandi",
+    "passwordPlaceholder": "Masukkan kata sandi Anda",
+    "rememberMe": "Ingat saya",
+    "forgotPassword": "Lupa kata sandi?",
+    "signInButton": "Masuk",
+    "noAccount": "Belum punya akun?",
+    "signUpLink": "Daftar sekarang",
+    "orContinueWith": "Atau lanjutkan dengan",
+    "emailRequired": "Email wajib diisi",
+    "emailInvalid": "Masukkan email yang valid",
+    "passwordRequired": "Kata sandi wajib diisi",
+    "passwordMinLength": "Kata sandi minimal 6 karakter",
+    "success": "Berhasil masuk!",
+    "error": "Email atau kata sandi salah"
+  },
+  "signup": {
+    "title": "Buat Akun Anda",
+    "subtitle": "Mulai perjalanan finansial Anda dengan ArusKu",
+    "fullName": "Nama Lengkap",
+    "fullNamePlaceholder": "Masukkan nama lengkap Anda",
+    "email": "Alamat Email",
+    "emailPlaceholder": "Masukkan email Anda",
+    "password": "Kata Sandi",
+    "passwordPlaceholder": "Buat kata sandi",
+    "confirmPassword": "Konfirmasi Kata Sandi",
+    "confirmPasswordPlaceholder": "Konfirmasi kata sandi Anda",
+    "agreeToTerms": "Saya setuju dengan Syarat dan Ketentuan",
+    "signUpButton": "Buat Akun",
+    "hasAccount": "Sudah punya akun?",
+    "signInLink": "Masuk",
+    "orContinueWith": "Atau lanjutkan dengan",
+    "nameRequired": "Nama lengkap wajib diisi",
+    "nameMinLength": "Nama minimal 2 karakter",
+    "emailRequired": "Email wajib diisi",
+    "emailInvalid": "Masukkan email yang valid",
+    "passwordRequired": "Kata sandi wajib diisi",
+    "passwordMinLength": "Kata sandi minimal 6 karakter",
+    "passwordStrength": "Gunakan kombinasi huruf, angka dan simbol",
+    "confirmPasswordRequired": "Konfirmasi kata sandi Anda",
+    "passwordMismatch": "Kata sandi tidak cocok",
+    "termsRequired": "Anda harus menyetujui syarat dan ketentuan",
+    "success": "Akun berhasil dibuat!",
+    "error": "Gagal membuat akun. Silakan coba lagi."
+  },
+  "common": {
+
+  }
+}

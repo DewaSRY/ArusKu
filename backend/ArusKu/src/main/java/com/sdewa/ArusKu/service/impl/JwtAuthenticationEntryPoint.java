@@ -1,4 +1,4 @@
-package com.sdewa.ArusKu.config;
+package com.sdewa.ArusKu.service.impl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.ServletException;

@@ -1,4 +1,4 @@
-package com.sdewa.ArusKu.config;
+package com.sdewa.ArusKu.utils;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
